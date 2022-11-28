@@ -61,6 +61,7 @@ Optionals:
 * SpellTrigger - ???
 * Dontskipvid - prevents cutscene skipping on that step
 
+Example Formatting:
 ```
 AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
 	{
