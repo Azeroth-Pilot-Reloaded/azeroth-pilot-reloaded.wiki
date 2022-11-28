@@ -56,103 +56,108 @@ Optionals:
 * SpecialETAHide (hides timer to prevent QuestList from advancing, at least that is my guess; looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
 * PickupDB/QpartDB/DoneDB - these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
 
-`AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
+```
+AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
 	{
 		["PickUp"] = {
 			33815, -- [1]
 		},
-		`["PickUp"] = {`
-			`34592, -- [1]`
-			`34375, -- [2]`
-		`},`
-		`["Done"] = {`
-			`33868, -- [1]`
-		`},`
-		`["Done"] = {`
-			`34592, -- [1]`
-			`34375, -- [2]`
-		`},`
-		`["Qpart"] = {`
-			`[34364] = {`
-				`["1"] = "1",`
-			`},`
-		`},`
-		`["Qpart"] = {`
-			`[34592] = {`
-				`["1"] = "1",`
-			`},`
-			`[34375] = {`
-				`["1"] = "1",`
-			`},`
-		`},`
-		`["Fillers"] = {`
-			`[34822] = {`
-				`["1"] = "1",`
-			`},`
-		`},`
-		`["Fillers"] = {`
-			`[33119] = {`
-				`["1"] = "1",`
-			`},`
-			`[33898] = {`
-				`["1"] = "1",`
-			`},`
-		`},`
-		`["PickUp"] = {`
-			`62000, `
-		`},`
-		`["PickUpDB"] = {`
-			`62000,`
-			`57879,`
-			`57878,`
-		`},`
-		`["Qpart"] = {`
-			`[62000] = {`
-				`["1"] = "1",`
-				`["2"] = "2",`
-				`["3"] = "3",`
-				`["4"] = "4",`
-			`},`
-		`},`
-		`["QpartDB"] = {`
-			`62000,`
-			`57879,`
-			`57878,`
-		`},`
-		`["Done"] = {`
-			`62000, `
-		`},`
-		`["DoneDB"] = {`
-			`62000,`
-			`57879,`
-			`57878,`
-		`},`
-		`["GetFP"] = 99999,`
-		`["SetHS"] = 62707,`
-		`["UseHS"] = 34230,`
-		`["UseFlightPath"] = 34230,`
-		`["ExtraActionB"] = 1,`
-		`["Gossip"] = 1,`
-		`["ExtraLineText"] = "go West",`
-		`["UseGlider"] = 1,`
-		`["RaidIcon"] = 44919,`
-		`["UseGarrisonHS"] = 34230,`
-		`["Button"] = {`
-			`["33454-1"] = 106958,`
-		`},`
-		`["ButtonSpellId"] = {`
-			`[161384] = "34461-2",`
-		`},`
-		`["Trigger"] = {`
-			`["y"] = 5524.1,`
-			`["x"] = 4967.8,`
-		`},`
-		`["CRange"] = 33815,`
-		`["Range"] = 17.15,`
-		`["SpecialETAHide"] = 1,`
-		`["ETA"] = 55,`
-		`["TT"] = {`
-			`["y"] = 5540.3,`
-			`["x"] = 5013.1,`
-		`},`
-`}, -- [1]`
+		["PickUp"] = {
+			34592, -- [1]
+			34375, -- [2]
+		},
+		["Done"] = {
+			33868, -- [1]
+		},
+		["Done"] = {
+			34592, -- [1]
+			34375, -- [2]
+		},
+		["Qpart"] = {
+			[34364] = {
+				["1"] = "1",
+			},
+		},
+		["Qpart"] = {
+			[34592] = {
+				["1"] = "1",
+			},
+			[34375] = {
+				["1"] = "1",
+			},
+		},
+		["Fillers"] = {
+			[34822] = {
+				["1"] = "1",
+			},
+		},
+		["Fillers"] = {
+			[33119] = {
+				["1"] = "1",
+			},
+			[33898] = {
+				["1"] = "1",
+			},
+		},
+		["PickUp"] = {
+			62000, 
+		},
+		["PickUpDB"] = {
+			62000,
+			57879,
+			57878,
+		},
+		["Qpart"] = {
+			[62000] = {
+				["1"] = "1",
+				["2"] = "2",
+				["3"] = "3",
+				["4"] = "4",
+			},
+		},
+		["QpartDB"] = {
+			62000,
+			57879,
+			57878,
+		},
+		["Done"] = {
+			62000, 
+		},
+		["DoneDB"] = {
+			62000,
+			57879,
+			57878,
+		},
+		["GetFP"] = 99999,
+		["SetHS"] = 62707,
+		["UseHS"] = 34230,
+		["UseFlightPath"] = 34230,
+		["ExtraActionB"] = 1,
+		["Gossip"] = 1,
+		["ExtraLineText"] = "go West",
+		["UseGlider"] = 1,
+		["RaidIcon"] = 44919,
+		["UseGarrisonHS"] = 34230,
+		["ChromiePick"] = 9,
+		["Button"] = {
+			["33454-1"] = 106958,
+		},
+		["ButtonSpellId"] = {
+			[161384] = "34461-2",
+		},
+		["Trigger"] = {
+			["y"] = 5524.1,
+			["x"] = 4967.8,
+		},
+		["CRange"] = 33815,
+		["Range"] = 17.15,
+		["SpecialETAHide"] = 1,
+		["ETA"] = 55,
+		["SpellTrigger"] = 342113,
+		["Dontskipvid"] = 1,
+		["TT"] = {
+			["y"] = 5540.3,
+			["x"] = 5013.1,
+		},
+	}, -- [1]
+	```
