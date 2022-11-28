@@ -55,6 +55,11 @@ Optionals:
 * ETA (afk timer); units=seconds
 * SpecialETAHide (hides timer to prevent QuestList from advancing, at least that is my guess; looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
 * PickupDB/QpartDB/DoneDB - these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
+* ChromiePick - custom function for picking timeline at CHromie, accompanies PickUp step
+* BlockQuests - does this prevent a quest from being picked up? Accompanies PickUp step at start of WoD route
+* LeaveQuest - abandons a quest in QuestLog
+* SpellTrigger - ???
+* Dontskipvid - prevents cutscene skipping on that step
 
 ```
 AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
