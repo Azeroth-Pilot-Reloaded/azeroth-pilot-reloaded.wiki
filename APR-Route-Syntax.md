@@ -41,7 +41,7 @@ UseFlightPath
 * TT (coordinates)
 * Name (where to fly to)
 * RaidIcon (NPCid of flight master) - optional
-* Gossip = 1? Is this specific to the one step I was looking at? Or needed for all?
+* Gossip = 1 (optional)
 
 Optionals:
 * ExtraLineText
@@ -53,14 +53,14 @@ Optionals:
 * ExtraActionB
 * UseGlider
 * ETA (afk timer); units=seconds
-* SpecialETAHide (hides timer to prevent QuestList from advancing, at least that is my guess; looks like is needed on current step and next step like a toggle on/off, though apparently not always? UGH THIS GUY - maybe he's just a lazy copy/paster and it's only needed on the ETA step)
+* SpecialETAHide (hides timer to prevent QuestList from advancing, at least that is my guess; looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
 * PickupDB/QpartDB/DoneDB - these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
 
-`AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {`
-	`{`
-		`["PickUp"] = {`
-			`33815, -- [1]`
-		`},`
+`AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
+	{
+		["PickUp"] = {
+			33815, -- [1]
+		},
 		`["PickUp"] = {`
 			`34592, -- [1]`
 			`34375, -- [2]`
