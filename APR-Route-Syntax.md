@@ -137,27 +137,103 @@ Sample with DoneDB:
 * Trigger (coordinates)
 * Range
 
+Sample:
+```
+     {	-- Step XXX
+          ["GetFP"] = 99999,
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Trigger"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Range"] = 99,
+     },
+```
 **SetHS**
 * TT (coordinates)
-* HSZone (zoneID)
+* HSZone (zoneID) (optional)
 
+Sample:
+```
+     {	-- Step XXX
+          ["SetHS"] = 99999,
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+     },
+```
 **UseHS**
 * TT (coordinates)
 
+Sample:
+```
+     {	-- Step XXX
+          ["UseHS"] = 99999,
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+     },
+```
 **UseGarrisonHS**
 * TT (coordinates)
 
+Sample:
+```
+     {	-- Step XXX
+          ["UseGarrisonHS"] = 99999,
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+     },
+```
 **Treasure**
 * TT (coordinates)
 * Trigger (coordinates)
 * Range
 
+Sample:
+```
+     {	-- Step XXX
+          ["Treasure"] = 99999,
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Trigger"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Range"] = 99,
+     },
+```
 **UseFlightPath**
 * TT (coordinates)
 * Name (where to fly to)
 * RaidIcon (NPCid of flight master) - optional
 * Gossip = 1 (optional)
 
+Sample:
+```
+     {	-- Step XXX
+          ["UseFlightPath"] = 99999,
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Trigger"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Range"] = 99,
+          ["Name"] = "Pinewood Post, Ohn'ahran Plains",
+     },
+```
 **Optionals:**
 * ExtraLineText
 * RaidIcon - puts a skull icon on npcID
