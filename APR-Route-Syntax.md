@@ -1,5 +1,20 @@
 For each step type, these are the sub-"units" needed:
 
+Pickup/PickupDB
+* TT (coordinates)
+
+Sample:
+```
+     {	-- Step XXX
+          ["PickUp"] = {
+               99999,
+          },
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+     },```
+
 Qpart/QpartDB
 * TT (coordinates) = where the arrow points to, 
 * Trigger (coordinates) = spot where the arrow will disappear and 
@@ -11,8 +26,6 @@ CRange
 * Range = the range from Trigger that the arrow will disappear
 * NOTE: Trigger + Range = where the CRange step will _complete_ and move to next step
 
-Pickup/PickupDB
-* TT (coordinates)
 
 Done/DoneDB
 * TT (coordinates)
