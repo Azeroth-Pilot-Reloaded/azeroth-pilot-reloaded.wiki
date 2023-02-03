@@ -36,43 +36,85 @@ Sample with PickUpDB:
 * Trigger (coordinates) = spot where the arrow will disappear and 
 * Range = the range from Trigger that the arrow will disappear
 
-CRange
+Sample:
+```
+     {	-- Step XXX
+          ["Qpart"] = {
+               [99999] = {
+                    ["1"] = "1",
+               },
+          },
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Trigger"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Range"] = 99,
+     },
+```
+Sample with QpartDB:
+```
+     {	-- Step XXX
+          ["Qpart"] = {
+               [99999] = {
+                    ["1"] = "1",
+               },
+          },
+          ["QpartDB"] = {
+               99999,
+               88888,
+          },
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Trigger"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Range"] = 99,
+     },
+```
+**CRange**
 * TT = where the arrow will point to,
 * Trigger = spot where the arrow will disappear and
 * Range = the range from Trigger that the arrow will disappear
 * NOTE: Trigger + Range = where the CRange step will _complete_ and move to next step
 
 
-Done/DoneDB
+**Done/DoneDB**
 * TT (coordinates)
 
-GetFP
+**GetFP**
 * TT (coordinates)
 * Trigger (coordinates)
 * Range
 
-SetHS
+**SetHS**
 * TT (coordinates)
 * HSZone (zoneID)
 
-UseHS
+**UseHS**
 * TT (coordinates)
 
-UseGarrisonHS
+**UseGarrisonHS**
 * TT (coordinates)
 
-Treasure
+**Treasure**
 * TT (coordinates)
 * Trigger (coordinates)
 * Range
 
-UseFlightPath
+**UseFlightPath**
 * TT (coordinates)
 * Name (where to fly to)
 * RaidIcon (NPCid of flight master) - optional
 * Gossip = 1 (optional)
 
-Optionals:
+**Optionals:**
 * ExtraLineText
 * RaidIcon - puts a skull icon on npcID
 * Fillers
