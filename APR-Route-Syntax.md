@@ -84,6 +84,20 @@ Sample with QpartDB:
 * Range = the range from Trigger that the arrow will disappear
 * NOTE: Trigger + Range = where the CRange step will _complete_ and move to next step
 
+Sample:
+```     {	-- Step XXX
+          ["CRange"] = 99999,
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Trigger"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+          ["Range"] = 99,
+     },
+```
 
 **Done/DoneDB**
 * TT (coordinates)
