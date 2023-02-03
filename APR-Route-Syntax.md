@@ -1,7 +1,8 @@
 For each step type, these are the sub-"units" needed:
 
-**Pickup/PickupDB**
+**PickUp/PickUpDB**
 * TT (coordinates)
+* PickUpDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
 
 Sample:
 ```
@@ -35,6 +36,7 @@ Sample with PickUpDB:
 * TT (coordinates) = where the arrow points to, 
 * Trigger (coordinates) = spot where the arrow will disappear and 
 * Range = the range from Trigger that the arrow will disappear
+* QpartDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
 
 Sample:
 ```
@@ -101,6 +103,7 @@ Sample:
 
 **Done/DoneDB**
 * TT (coordinates)
+* DoneDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
 
 Sample:
 ```     {	-- Step XXX
