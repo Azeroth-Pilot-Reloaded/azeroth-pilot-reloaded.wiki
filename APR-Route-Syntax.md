@@ -102,6 +102,33 @@ Sample:
 **Done/DoneDB**
 * TT (coordinates)
 
+Sample:
+```     {	-- Step XXX
+          ["Done"] = {
+               99999,
+          },
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+     },
+```
+Sample with DoneDB:
+```
+     {	-- Step XXX
+          ["Done"] = {
+               99999,
+          },
+          ["DoneDB"] = {
+               99999,
+               88888,
+          },
+          ["TT"] = {
+               ["y"] = 9999.9,
+               ["x"] = 9999.9,
+          },
+     },
+```
 **GetFP**
 * TT (coordinates)
 * Trigger (coordinates)
