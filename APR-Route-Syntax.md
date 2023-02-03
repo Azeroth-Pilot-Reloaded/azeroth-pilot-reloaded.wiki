@@ -87,7 +87,8 @@ Sample with QpartDB:
 * NOTE: Trigger + Range = where the CRange step will _complete_ and move to next step
 
 Sample:
-```     {	-- Step XXX
+```
+     {	-- Step XXX
           ["CRange"] = 99999,
           ["TT"] = {
                ["y"] = 9999.9,
@@ -106,7 +107,8 @@ Sample:
 * DoneDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
 
 Sample:
-```     {	-- Step XXX
+```
+     {	-- Step XXX
           ["Done"] = {
                99999,
           },
