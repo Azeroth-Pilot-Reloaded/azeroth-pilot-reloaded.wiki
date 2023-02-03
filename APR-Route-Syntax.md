@@ -1,6 +1,6 @@
 For each step type, these are the sub-"units" needed:
 
-Pickup/PickupDB
+**Pickup/PickupDB**
 * TT (coordinates)
 
 Sample:
