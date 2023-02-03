@@ -23,7 +23,7 @@ Sample with PickUpDB:
           },
           ["PickUpDB"] = {
                99999,
-               99999,
+               88888,
           },
           ["TT"] = {
                ["y"] = 9999.9,
@@ -31,7 +31,7 @@ Sample with PickUpDB:
           },
      },
 ```
-Qpart/QpartDB
+**Qpart/QpartDB**
 * TT (coordinates) = where the arrow points to, 
 * Trigger (coordinates) = spot where the arrow will disappear and 
 * Range = the range from Trigger that the arrow will disappear
