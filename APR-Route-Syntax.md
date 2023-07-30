@@ -358,7 +358,7 @@ Sample:
 ### <a name="eta">ETA</a>
 - (afk timer); units=seconds
 ### <a name="specialetahide">SpecialETAHide</a> 
-- hides timer to prevent QuestList from advancing (==at least that is my guess-Pahonix)==; looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
+- hides timer to prevent QuestList from advancing (==at least that is my guess-Pahonix==); looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
 ### <a name="pickupdb">PickupDB/QpartDB/DoneDB</a> 
 - these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
 ### <a name="chromiepick">ChromiePick</a> 
