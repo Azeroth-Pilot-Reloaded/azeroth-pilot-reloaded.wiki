@@ -46,6 +46,7 @@
 For each step type, these are the sub-"units" needed:
 
 ### <a name="pickup">**PickUp/PickUpDB**</a>
+A step used to pick up a quest.
 * TT (coordinates)
 * PickUpDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
 
