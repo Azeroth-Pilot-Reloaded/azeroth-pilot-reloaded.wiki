@@ -362,7 +362,7 @@ Sample:
 ### <a name="pickupdb">PickupDB/QpartDB/DoneDB</a> 
 - these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
 ### <a name="chromiepick">ChromiePick</a> 
-- custom function for picking timeline at CHromie, accompanies PickUp step
+- custom function for picking timeline at Chromie, accompanies PickUp step
 ### <a name="blockquests">BlockQuests</a> 
 - does this prevent a quest from being picked up? Accompanies PickUp step at start of WoD route
 ### <a name="leavequest">LeaveQuest</a> 
@@ -372,7 +372,7 @@ Sample:
 ### <a name="dontskipvid">Dontskipvid</a> 
 - prevents cutscene skipping on that step
 ### <a name="pickedloa">PickedLoa</a> 
-- BFA Horde specific - indicates steps to be completed depending on which Loa is selected. QuestIDs 47438 (Picking a Side)
+- BFA Horde specific - indicates steps to be completed depending on which Loa is selected. QuestIDs 47438 ([Picking a Side](https://wowhead.com/quest=47438))
 
 [[Back to top]](#top)
 
