@@ -1,6 +1,51 @@
+* * *
+
+# <a name="Table_of_Contents">Table of Contents</a>
+
+* * *
+
+1. [Step Types](#steptypes)
+   * [PickUp/PickUpDB](#pickup)
+   * [Qpart/QpartDB](#qpart)
+   * [QpartPart](#qpartpart)
+   * [CRange](#crange)
+   * [Done/DoneDB](#done)
+   * [GetFP](#getfp)
+   * [SetHS](#seths)
+   * [UseHS](#usehs)
+   * [UseGarrisonHS](#usegarrisonhs)
+   * [Treasure](#treasure)
+   * [UseFlightPath](#useflightpath)
+2. [Optionals](#optionals)
+   * [ExtraLineText](#extralinetext)
+   * [RaidIcon](#raidicon)
+   * [Fillers](#fillers)
+   * [Button](#button)
+   * [ButtonSpellId](#buttonspellid)
+   * [Gossip](#gossip)
+   * [ExtraActionB](#extraactionb)
+   * [UseGlider](#useglider)
+   * [ETA](#eta)
+   * [SpecialETAHide](#specialetahide)
+   * [PickupDB/QpartDB/DoneDB](#pickupdb)
+   * [ChromiePick](#chromiepick)
+   * [BlockQuests](#blockquests)
+   * [LeaveQuest](#leavequest)
+   * [SpellTrigger](#spelltrigger)
+   * [Dontskipvid](#dontskipvid)
+   * [PickedLoa](#pickedloa)
+3. [Example Formatting](#exampleformatting)
+
+
+* * *
+
+## <a name="steptypes">Step Types</a>
+
+* * *
+
 For each step type, these are the sub-"units" needed:
 
-**PickUp/PickUpDB**
+### <a name="pickup">**PickUp/PickUpDB**</a>
 * TT (coordinates)
 * PickUpDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
 
@@ -32,7 +77,10 @@ Sample with PickUpDB:
 		},
 	},
 ```
-**Qpart/QpartDB**
+
+[[Back to top]](#top)
+
+### <a name="qpart">**Qpart/QpartDB**</a>
 * TT (coordinates) = where the arrow points to, 
 * Trigger (coordinates) = spot where the arrow will disappear and 
 * Range = the range from Trigger that the arrow will disappear
@@ -80,7 +128,10 @@ Sample with QpartDB:
 		["Range"] = 99,
 	},
 ```
-**QpartPart**
+
+[[Back to top]](#top)
+
+### <a name="qpartpart">**QpartPart**</a>
 * TT (coordinates) = where the arrow points to, 
 * Trigger (coordinates) = spot where the arrow will disappear and 
 * Range = the range from Trigger that the arrow will disappear
@@ -106,7 +157,10 @@ Sample:
 		["TrigText"] = "1/4",
 	},
 ```
-**CRange**
+
+[[Back to top]](#top)
+
+### <a name="crange">**CRange**</a>
 * TT = where the arrow will point to,
 * Trigger = spot where the arrow will disappear and
 * Range = the range from Trigger that the arrow will disappear
@@ -128,7 +182,9 @@ Sample:
 	},
 ```
 
-**Done/DoneDB**
+[[Back to top]](#top)
+
+### <a name="done">**Done/DoneDB**</a>
 * TT (coordinates)
 * DoneDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
 
@@ -160,7 +216,10 @@ Sample with DoneDB:
 		},
 	},
 ```
-**GetFP**
+
+[[Back to top]](#top)
+
+### <a name="getfp">**GetFP**</a>
 * TT (coordinates)
 * Trigger (coordinates)
 * Range
@@ -180,7 +239,10 @@ Sample:
 		["Range"] = 99,
 	},
 ```
-**SetHS**
+
+[[Back to top]](#top)
+
+### <a name="seths">**SetHS**</a>
 * TT (coordinates)
 * HSZone (zoneID) (optional)
 
@@ -194,7 +256,10 @@ Sample:
 		},
 	},
 ```
-**UseHS**
+
+[[Back to top]](#top)
+
+### <a name="usehs">**UseHS**</a>
 * TT (coordinates)
 
 Sample:
@@ -207,7 +272,10 @@ Sample:
 		},
 	},
 ```
-**UseGarrisonHS**
+
+[[Back to top]](#top)
+
+### <a name="usegarrisonhs">**UseGarrisonHS**</a>
 * TT (coordinates)
 
 Sample:
@@ -220,7 +288,10 @@ Sample:
 		},
 	},
 ```
-**Treasure**
+
+[[Back to top]](#top)
+
+### <a name="treasure">**Treasure**</a>
 * TT (coordinates)
 * Trigger (coordinates)
 * Range
@@ -240,7 +311,10 @@ Sample:
 		["Range"] = 99,
 	},
 ```
-**UseFlightPath**
+
+[[Back to top]](#top)
+
+### <a name="useflightpath">**UseFlightPath**</a>
 * TT (coordinates)
 * Name (where to fly to)
 * RaidIcon (NPCid of flight master) - optional
@@ -262,26 +336,39 @@ Sample:
 		["Name"] = "Pinewood Post, Ohn'ahran Plains",
 	},
 ```
-**Optionals:**
-* ExtraLineText
-* RaidIcon - puts a skull icon on npcID
-* Fillers
-* Button
-* ButtonSpellId
-* Gossip
-* ExtraActionB
-* UseGlider
-* ETA (afk timer); units=seconds
-* SpecialETAHide (hides timer to prevent QuestList from advancing, at least that is my guess; looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
-* PickupDB/QpartDB/DoneDB - these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
-* ChromiePick - custom function for picking timeline at CHromie, accompanies PickUp step
-* BlockQuests - does this prevent a quest from being picked up? Accompanies PickUp step at start of WoD route
-* LeaveQuest - abandons a quest in QuestLog
-* SpellTrigger - ???
-* Dontskipvid - prevents cutscene skipping on that step
-* PickedLoa - BFA Horde specific - indicates steps to be completed depending on which Loa is selected. QuestIDs 47438 (Picking a Side)
 
-Example Formatting:
+* * *
+
+## <a name="optionals">**Optionals:**</a>
+
+* * *
+
+### <a name="extralinetext">* ExtraLineText</a>
+### <a name="raidicon">* RaidIcon</a> - puts a skull icon on npcID
+### <a name="fillers">* Fillers</a>
+### <a name="button">* Button</a>
+### <a name="buttonspellid">* ButtonSpellId</a>
+### <a name="gossip">* Gossip</a>
+### <a name="extraactionb">* ExtraActionB</a>
+### <a name="useglider">* UseGlider</a>
+### <a name="eta">* ETA</a> (afk timer); units=seconds
+### <a name="specialetahide">* SpecialETAHide</a> (hides timer to prevent QuestList from advancing, at least that is my guess; looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
+### <a name="pickupdb">* PickupDB/QpartDB/DoneDB</a> - these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
+### <a name="chromiepick">* ChromiePick</a> - custom function for picking timeline at CHromie, accompanies PickUp step
+### <a name="blockquests">* BlockQuests</a> - does this prevent a quest from being picked up? Accompanies PickUp step at start of WoD route
+### <a name="leavequest">* LeaveQuest</a> - abandons a quest in QuestLog
+### <a name="spelltrigger">* SpellTrigger</a> - ???
+### <a name="dontskipvid">* Dontskipvid</a> - prevents cutscene skipping on that step
+### <a name="pickedloa">* PickedLoa</a> - BFA Horde specific - indicates steps to be completed depending on which Loa is selected. QuestIDs 47438 (Picking a Side)
+
+[[Back to top]](#top)
+
+* * *
+
+## <a name="exampleformatting">Example Formatting</a>
+
+* * *
+
 ```
 AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
 	{
@@ -394,3 +481,5 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
 		},
 	}, -- [1]
 	```
+
+[[Back to top]](#top)
