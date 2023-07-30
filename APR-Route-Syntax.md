@@ -492,6 +492,6 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
 			["x"] = 5013.1,
 		},
 	}, -- [1]
-	```
+```
 
 [[Back to top]](#top)
