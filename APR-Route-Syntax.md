@@ -6,31 +6,31 @@ For each step type, these are the sub-"units" needed:
 
 Sample:
 ```
-     {	-- Step XXX
-          ["PickUp"] = {
-               99999,
-          },
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-     },
+    { -- Step XXX
+        ["PickUp"] = {
+            99999,
+        },
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+    },
 ```
 Sample with PickUpDB:
 ```
-     {	-- Step XXX
-          ["PickUp"] = {
-               99999,
-          },
-          ["PickUpDB"] = {
-               99999,
-               88888,
-          },
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-     },
+    { -- Step XXX
+        ["PickUp"] = {
+            99999,
+        },
+        ["PickUpDB"] = {
+            99999,
+            88888,
+        },
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+    },
 ```
 **Qpart/QpartDB**
 * TT (coordinates) = where the arrow points to, 
@@ -88,8 +88,7 @@ Sample with QpartDB:
 
 Sample:
 ```
-	{
-	 -- [Step 377
+	{ -- [Step 377
 		["QpartPart"] = {
 			[9999] = {
 				["1"] = "1",
