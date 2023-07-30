@@ -80,6 +80,33 @@ Sample with QpartDB:
           ["Range"] = 99,
      },
 ```
+**QpartPart**
+* TT (coordinates) = where the arrow points to, 
+* Trigger (coordinates) = spot where the arrow will disappear and 
+* Range = the range from Trigger that the arrow will disappear
+* TrigText - Trigger Text: indicates the part of the Qpart being completed. E.g., use 1/3, 2/3, 3/3 as the argument. 
+
+Sample:
+```
+	{
+	 -- [Step 377
+		["QpartPart"] = {
+			[9999] = {
+				["1"] = "1",
+			},
+		},
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Trigger"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Range"] = 0.75,
+		["TrigText"] = "1/4",
+	},
+```
 **CRange**
 * TT = where the arrow will point to,
 * Trigger = spot where the arrow will disappear and
@@ -253,6 +280,7 @@ Sample:
 * LeaveQuest - abandons a quest in QuestLog
 * SpellTrigger - ???
 * Dontskipvid - prevents cutscene skipping on that step
+* PickedLoa - BFA Horde specific - indicates steps to be completed depending on which Loa is selected. QuestIDs 47438 (Picking a Side)
 
 Example Formatting:
 ```
@@ -282,6 +310,11 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
 				["1"] = "1",
 			},
 			[34375] = {
+				["1"] = "1",
+			},
+		},
+		["QpartPart"] = {
+			[9999] = {
 				["1"] = "1",
 			},
 		},
@@ -354,6 +387,8 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
 		["ETA"] = 55,
 		["SpellTrigger"] = 342113,
 		["Dontskipvid"] = 1,
+		["TrigText"] = "1/2",
+		["PickedLoa"] = 2,
 		["TT"] = {
 			["y"] = 5540.3,
 			["x"] = 5013.1,
