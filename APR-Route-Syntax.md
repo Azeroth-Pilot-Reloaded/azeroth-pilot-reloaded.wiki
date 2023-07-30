@@ -4,7 +4,7 @@
 
 * * *
 
-1. [Step Types](#steptypes)
+1. [Primary Steps](#PrimarySteps)
    * [PickUp/PickUpDB](#pickup)
    * [Qpart/QpartDB](#qpart)
    * [QpartPart](#qpartpart)
@@ -39,7 +39,7 @@
 
 * * *
 
-## <a name="steptypes">Step Types</a>
+## <a name="Primary Steps">Primary Steps</a>
 
 * * *
 
