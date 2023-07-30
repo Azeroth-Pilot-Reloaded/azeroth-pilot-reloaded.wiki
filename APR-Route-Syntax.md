@@ -6,31 +6,31 @@ For each step type, these are the sub-"units" needed:
 
 Sample:
 ```
-    { -- Step XXX
-        ["PickUp"] = {
-            99999,
-        },
-        ["TT"] = {
-            ["y"] = 9999.9,
-            ["x"] = 9999.9,
-        },
-    },
+	{ -- Step XXX
+		["PickUp"] = {
+			99999,
+		},
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+	},
 ```
 Sample with PickUpDB:
 ```
-    { -- Step XXX
-        ["PickUp"] = {
-            99999,
-        },
-        ["PickUpDB"] = {
-            99999,
-            88888,
-        },
-        ["TT"] = {
-            ["y"] = 9999.9,
-            ["x"] = 9999.9,
-        },
-    },
+	{ -- Step XXX
+		["PickUp"] = {
+			99999,
+		},
+		["PickUpDB"] = {
+			99999,
+			88888,
+		},
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+	},
 ```
 **Qpart/QpartDB**
 * TT (coordinates) = where the arrow points to, 
@@ -40,45 +40,45 @@ Sample with PickUpDB:
 
 Sample:
 ```
-     {	-- Step XXX
-          ["Qpart"] = {
-               [99999] = {
-                    ["1"] = "1",
-               },
-          },
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Trigger"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Range"] = 99,
-     },
+	{ -- Step XXX
+		["Qpart"] = {
+			[99999] = {
+				["1"] = "1",
+			},
+		},
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Trigger"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Range"] = 99,
+	},
 ```
 Sample with QpartDB:
 ```
-     {	-- Step XXX
-          ["Qpart"] = {
-               [99999] = {
-                    ["1"] = "1",
-               },
-          },
-          ["QpartDB"] = {
-               99999,
-               88888,
-          },
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Trigger"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Range"] = 99,
-     },
+	{ -- Step XXX
+		["Qpart"] = {
+			[99999] = {
+				["1"] = "1",
+			},
+		},
+		["QpartDB"] = {
+			99999,
+			88888,
+		},
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Trigger"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Range"] = 99,
+	},
 ```
 **QpartPart**
 * TT (coordinates) = where the arrow points to, 
@@ -114,18 +114,18 @@ Sample:
 
 Sample:
 ```
-     {	-- Step XXX
-          ["CRange"] = 99999,
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Trigger"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Range"] = 99,
-     },
+	{ -- Step XXX
+		["CRange"] = 99999,
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Trigger"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Range"] = 99,
+	},
 ```
 
 **Done/DoneDB**
@@ -134,31 +134,31 @@ Sample:
 
 Sample:
 ```
-     {	-- Step XXX
-          ["Done"] = {
-               99999,
-          },
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-     },
+	{ -- Step XXX
+		["Done"] = {
+			99999,
+		},
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+	},
 ```
 Sample with DoneDB:
 ```
-     {	-- Step XXX
-          ["Done"] = {
-               99999,
-          },
-          ["DoneDB"] = {
-               99999,
-               88888,
-          },
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-     },
+	{ -- Step XXX
+		["Done"] = {
+			99999,
+		},
+		["DoneDB"] = {
+			99999,
+			88888,
+		},
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+	},
 ```
 **GetFP**
 * TT (coordinates)
@@ -167,18 +167,18 @@ Sample with DoneDB:
 
 Sample:
 ```
-     {	-- Step XXX
-          ["GetFP"] = 99999,
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Trigger"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Range"] = 99,
-     },
+	{ -- Step XXX
+		["GetFP"] = 99999,
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Trigger"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Range"] = 99,
+	},
 ```
 **SetHS**
 * TT (coordinates)
@@ -186,39 +186,39 @@ Sample:
 
 Sample:
 ```
-     {	-- Step XXX
-          ["SetHS"] = 99999,
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-     },
+	{ -- Step XXX
+		["SetHS"] = 99999,
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+	},
 ```
 **UseHS**
 * TT (coordinates)
 
 Sample:
 ```
-     {	-- Step XXX
-          ["UseHS"] = 99999,
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-     },
+	{ -- Step XXX
+		["UseHS"] = 99999,
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+	},
 ```
 **UseGarrisonHS**
 * TT (coordinates)
 
 Sample:
 ```
-     {	-- Step XXX
-          ["UseGarrisonHS"] = 99999,
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-     },
+	{ -- Step XXX
+		["UseGarrisonHS"] = 99999,
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+	},
 ```
 **Treasure**
 * TT (coordinates)
@@ -227,18 +227,18 @@ Sample:
 
 Sample:
 ```
-     {	-- Step XXX
-          ["Treasure"] = 99999,
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Trigger"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Range"] = 99,
-     },
+	{ -- Step XXX
+		["Treasure"] = 99999,
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Trigger"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Range"] = 99,
+	},
 ```
 **UseFlightPath**
 * TT (coordinates)
@@ -248,19 +248,19 @@ Sample:
 
 Sample:
 ```
-     {	-- Step XXX
-          ["UseFlightPath"] = 99999,
-          ["TT"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Trigger"] = {
-               ["y"] = 9999.9,
-               ["x"] = 9999.9,
-          },
-          ["Range"] = 99,
-          ["Name"] = "Pinewood Post, Ohn'ahran Plains",
-     },
+	{ -- Step XXX
+		["UseFlightPath"] = 99999,
+		["TT"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Trigger"] = {
+			["y"] = 9999.9,
+			["x"] = 9999.9,
+		},
+		["Range"] = 99,
+		["Name"] = "Pinewood Post, Ohn'ahran Plains",
+	},
 ```
 **Optionals:**
 * ExtraLineText
