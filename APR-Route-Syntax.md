@@ -345,32 +345,32 @@ Sample:
 
 * * *
 
-### <a name="extralinetext">* ExtraLineText</a>
-### <a name="raidicon">* RaidIcon</a>
+### <a name="extralinetext">ExtraLineText</a>
+### <a name="raidicon">RaidIcon</a>
  - puts a skull icon on npcID
-### <a name="fillers">* Fillers</a>
-### <a name="button">* Button</a>
-### <a name="buttonspellid">* ButtonSpellId</a>
-### <a name="gossip">* Gossip</a>
-### <a name="extraactionb">* ExtraActionB</a>
-### <a name="useglider">* UseGlider</a>
-### <a name="eta">* ETA</a>
+### <a name="fillers">Fillers</a>
+### <a name="button">Button</a>
+### <a name="buttonspellid">ButtonSpellId</a>
+### <a name="gossip">Gossip</a>
+### <a name="extraactionb">ExtraActionB</a>
+### <a name="useglider">UseGlider</a>
+### <a name="eta">ETA</a>
 - (afk timer); units=seconds
-### <a name="specialetahide">* SpecialETAHide</a> 
+### <a name="specialetahide">SpecialETAHide</a> 
 - (hides timer to prevent QuestList from advancing, at least that is my guess; looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
-### <a name="pickupdb">* PickupDB/QpartDB/DoneDB</a> 
+### <a name="pickupdb">PickupDB/QpartDB/DoneDB</a> 
 - these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
-### <a name="chromiepick">* ChromiePick</a> 
+### <a name="chromiepick">ChromiePick</a> 
 - custom function for picking timeline at CHromie, accompanies PickUp step
-### <a name="blockquests">* BlockQuests</a> 
+### <a name="blockquests">BlockQuests</a> 
 - does this prevent a quest from being picked up? Accompanies PickUp step at start of WoD route
-### <a name="leavequest">* LeaveQuest</a> 
+### <a name="leavequest">LeaveQuest</a> 
 - abandons a quest in QuestLog
-### <a name="spelltrigger">* SpellTrigger</a> 
+### <a name="spelltrigger">SpellTrigger</a> 
 - ???
-### <a name="dontskipvid">* Dontskipvid</a> 
+### <a name="dontskipvid">Dontskipvid</a> 
 - prevents cutscene skipping on that step
-### <a name="pickedloa">* PickedLoa</a> 
+### <a name="pickedloa">PickedLoa</a> 
 - BFA Horde specific - indicates steps to be completed depending on which Loa is selected. QuestIDs 47438 (Picking a Side)
 
 [[Back to top]](#top)
