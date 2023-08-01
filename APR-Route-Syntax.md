@@ -35,6 +35,7 @@
    * [SpellTrigger](#spelltrigger)
    * [Dontskipvid](#dontskipvid)
    * [PickedLoa](#pickedloa)
+   * [BreadCrum](#breadcrum)
 3. [Example Formatting](#exampleformatting)
 
 
@@ -400,6 +401,8 @@ Sample:
 - prevents cutscene skipping on that step
 ### <a name="pickedloa">PickedLoa</a> 
 - BFA Horde specific - indicates steps to be completed depending on which Loa is selected. QuestIDs 47438 ([Picking a Side](https://wowhead.com/quest=47438))
+### <a name="breadcrum">BreadCrum</a> 
+- Indicates a step that can be skipped? Depends on certain quest(s) being already completed
 
 [[Back to top]](#top)
 
@@ -515,6 +518,7 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
         ["Dontskipvid"] = 1,
         ["TrigText"] = "1/2",
         ["PickedLoa"] = 2,
+        ["BreadCrum"] = 99999
         ["TT"] = {
             ["y"] = 5540.3,
             ["x"] = 5013.1,
