@@ -16,6 +16,7 @@
    * [UseGarrisonHS](#usegarrisonhs)
    * [Treasure](#treasure)
    * [UseFlightPath](#useflightpath)
+   * [DropQuest](#dropquest)
 2. [Optionals](#optionals)
    * [ExtraLineText](#extralinetext)
    * [RaidIcon](#raidicon)
@@ -52,31 +53,31 @@ A step used to pick up a quest.
 
 Sample:
 ```
-	{ -- Step XXX
-		["PickUp"] = {
-			99999,
-		},
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-	},
+    { -- Step XXX
+        ["PickUp"] = {
+            99999,
+        },
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+    },
 ```
 Sample with PickUpDB:
 ```
-	{ -- Step XXX
-		["PickUp"] = {
-			99999,
-		},
-		["PickUpDB"] = {
-			99999,
-			88888,
-		},
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-	},
+    { -- Step XXX
+        ["PickUp"] = {
+            99999,
+        },
+        ["PickUpDB"] = {
+            99999,
+            88888,
+        },
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+    },
 ```
 
 [[Back to top]](#top)
@@ -89,45 +90,45 @@ Sample with PickUpDB:
 
 Sample:
 ```
-	{ -- Step XXX
-		["Qpart"] = {
-			[99999] = {
-				["1"] = "1",
-			},
-		},
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Trigger"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Range"] = 99,
-	},
+    { -- Step XXX
+        ["Qpart"] = {
+            [99999] = {
+                ["1"] = "1",
+            },
+        },
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Trigger"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Range"] = 99,
+    },
 ```
 Sample with QpartDB:
 ```
-	{ -- Step XXX
-		["Qpart"] = {
-			[99999] = {
-				["1"] = "1",
-			},
-		},
-		["QpartDB"] = {
-			99999,
-			88888,
-		},
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Trigger"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Range"] = 99,
-	},
+    { -- Step XXX
+        ["Qpart"] = {
+            [99999] = {
+                ["1"] = "1",
+            },
+        },
+        ["QpartDB"] = {
+            99999,
+            88888,
+        },
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Trigger"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Range"] = 99,
+    },
 ```
 
 [[Back to top]](#top)
@@ -140,23 +141,23 @@ Sample with QpartDB:
 
 Sample:
 ```
-	{ -- [Step 377
-		["QpartPart"] = {
-			[9999] = {
-				["1"] = "1",
-			},
-		},
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Trigger"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Range"] = 0.75,
-		["TrigText"] = "1/4",
-	},
+    { -- [Step XXX
+        ["QpartPart"] = {
+            [9999] = {
+                ["1"] = "1",
+            },
+        },
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Trigger"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Range"] = 0.75,
+        ["TrigText"] = "1/4",
+    },
 ```
 
 [[Back to top]](#top)
@@ -169,18 +170,18 @@ Sample:
 
 Sample:
 ```
-	{ -- Step XXX
-		["CRange"] = 99999,
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Trigger"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Range"] = 99,
-	},
+    { -- Step XXX
+        ["CRange"] = 99999,
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Trigger"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Range"] = 99,
+    },
 ```
 
 [[Back to top]](#top)
@@ -191,31 +192,31 @@ Sample:
 
 Sample:
 ```
-	{ -- Step XXX
-		["Done"] = {
-			99999,
-		},
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-	},
+    { -- Step XXX
+        ["Done"] = {
+            99999,
+        },
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+    },
 ```
 Sample with DoneDB:
 ```
-	{ -- Step XXX
-		["Done"] = {
-			99999,
-		},
-		["DoneDB"] = {
-			99999,
-			88888,
-		},
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-	},
+    { -- Step XXX
+        ["Done"] = {
+            99999,
+        },
+        ["DoneDB"] = {
+            99999,
+            88888,
+        },
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+    },
 ```
 
 [[Back to top]](#top)
@@ -227,18 +228,18 @@ Sample with DoneDB:
 
 Sample:
 ```
-	{ -- Step XXX
-		["GetFP"] = 99999,
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Trigger"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Range"] = 99,
-	},
+    { -- Step XXX
+        ["GetFP"] = 99999,
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Trigger"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Range"] = 99,
+    },
 ```
 
 [[Back to top]](#top)
@@ -249,13 +250,13 @@ Sample:
 
 Sample:
 ```
-	{ -- Step XXX
-		["SetHS"] = 99999,
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-	},
+    { -- Step XXX
+        ["SetHS"] = 99999,
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+    },
 ```
 
 [[Back to top]](#top)
@@ -265,13 +266,13 @@ Sample:
 
 Sample:
 ```
-	{ -- Step XXX
-		["UseHS"] = 99999,
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-	},
+    { -- Step XXX
+        ["UseHS"] = 99999,
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+    },
 ```
 
 [[Back to top]](#top)
@@ -281,13 +282,13 @@ Sample:
 
 Sample:
 ```
-	{ -- Step XXX
-		["UseGarrisonHS"] = 99999,
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-	},
+    { -- Step XXX
+        ["UseGarrisonHS"] = 99999,
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+    },
 ```
 
 [[Back to top]](#top)
@@ -299,18 +300,18 @@ Sample:
 
 Sample:
 ```
-	{ -- Step XXX
-		["Treasure"] = 99999,
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Trigger"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Range"] = 99,
-	},
+    { -- Step XXX
+        ["Treasure"] = 99999,
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Trigger"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Range"] = 99,
+    },
 ```
 
 [[Back to top]](#top)
@@ -323,19 +324,45 @@ Sample:
 
 Sample:
 ```
-	{ -- Step XXX
-		["UseFlightPath"] = 99999,
-		["TT"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Trigger"] = {
-			["y"] = 9999.9,
-			["x"] = 9999.9,
-		},
-		["Range"] = 99,
-		["Name"] = "Pinewood Post, Ohn'ahran Plains",
-	},
+    { -- Step XXX
+        ["UseFlightPath"] = 99999,
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Trigger"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["Range"] = 99,
+        ["Name"] = "Pinewood Post, Ohn'ahran Plains",
+    },
+```
+
+[[Back to top]](#top)
+
+### <a name="dropquest">**DropQuest**</a> ###
+Used for a step where an NPC drops an item that starts a quest
+* TT (coordinates)
+* DroppableQuest (what mob drops the quest item)
+    * Text (NPC Name)
+    * Qid (quest ID of the quest given by the dropped item)
+    * MobId (npcID of the mob that drops the item)
+
+Sample:
+```
+    { -- Step XXX
+        ["DropQuest"] = 99999,
+        ["TT"] = {
+            ["y"] = 9999.9,
+            ["x"] = 9999.9,
+        },
+        ["DroppableQuest"] = {
+            ["Text"] = "NPC Name",
+            ["Qid"] = 99999,
+            ["MobId"] = 999999,
+        },
+    },
 ```
 
 [[Back to top]](#top)
@@ -384,115 +411,115 @@ Sample:
 
 ```
 AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
-	{
-		["PickUp"] = {
-			33815, -- [1]
-		},
-		["PickUp"] = {
-			34592, -- [1]
-			34375, -- [2]
-		},
-		["Done"] = {
-			33868, -- [1]
-		},
-		["Done"] = {
-			34592, -- [1]
-			34375, -- [2]
-		},
-		["Qpart"] = {
-			[34364] = {
-				["1"] = "1",
-			},
-		},
-		["Qpart"] = {
-			[34592] = {
-				["1"] = "1",
-			},
-			[34375] = {
-				["1"] = "1",
-			},
-		},
-		["QpartPart"] = {
-			[9999] = {
-				["1"] = "1",
-			},
-		},
-		["Fillers"] = {
-			[34822] = {
-				["1"] = "1",
-			},
-		},
-		["Fillers"] = {
-			[33119] = {
-				["1"] = "1",
-			},
-			[33898] = {
-				["1"] = "1",
-			},
-		},
-		["PickUp"] = {
-			62000, 
-		},
-		["PickUpDB"] = {
-			62000,
-			57879,
-			57878,
-		},
-		["Qpart"] = {
-			[62000] = {
-				["1"] = "1",
-				["2"] = "2",
-				["3"] = "3",
-				["4"] = "4",
-			},
-		},
-		["QpartDB"] = {
-			62000,
-			57879,
-			57878,
-		},
-		["Done"] = {
-			62000, 
-		},
-		["DoneDB"] = {
-			62000,
-			57879,
-			57878,
-		},
-		["GetFP"] = 99999,
-		["SetHS"] = 62707,
-		["UseHS"] = 34230,
-		["UseFlightPath"] = 34230,
-		["ExtraActionB"] = 1,
-		["Gossip"] = 1,
-		["ExtraLineText"] = "go West",
-		["UseGlider"] = 1,
-		["RaidIcon"] = 44919,
-		["UseGarrisonHS"] = 34230,
-		["ChromiePick"] = 9,
-		["Button"] = {
-			["33454-1"] = 106958,
-		},
-		["ButtonSpellId"] = {
-			[161384] = "34461-2",
-		},
-		["Trigger"] = {
-			["y"] = 5524.1,
-			["x"] = 4967.8,
-		},
-		["CRange"] = 33815,
-		["Range"] = 17.15,
-		["SpecialETAHide"] = 1,
-		["ETA"] = 55,
-		["SpellTrigger"] = 342113,
-		["Dontskipvid"] = 1,
-		["TrigText"] = "1/2",
-		["PickedLoa"] = 2,
-		["TT"] = {
-			["y"] = 5540.3,
-			["x"] = 5013.1,
-		},
-	}, -- [1]
+    {
+        ["PickUp"] = {
+            33815, -- [1]
+        },
+        ["PickUp"] = {
+            34592, -- [1]
+            34375, -- [2]
+        },
+        ["Done"] = {
+            33868, -- [1]
+        },
+        ["Done"] = {
+            34592, -- [1]
+            34375, -- [2]
+        },
+        ["Qpart"] = {
+            [34364] = {
+                ["1"] = "1",
+            },
+        },
+        ["Qpart"] = {
+            [34592] = {
+                ["1"] = "1",
+            },
+            [34375] = {
+                ["1"] = "1",
+            },
+        },
+        ["QpartPart"] = {
+            [9999] = {
+                ["1"] = "1",
+            },
+        },
+        ["Fillers"] = {
+            [34822] = {
+                ["1"] = "1",
+            },
+        },
+        ["Fillers"] = {
+            [33119] = {
+                ["1"] = "1",
+            },
+            [33898] = {
+                ["1"] = "1",
+            },
+        },
+        ["PickUp"] = {
+            62000, 
+        },
+        ["PickUpDB"] = {
+            62000,
+            57879,
+            57878,
+        },
+        ["Qpart"] = {
+            [62000] = {
+                ["1"] = "1",
+                ["2"] = "2",
+                ["3"] = "3",
+                ["4"] = "4",
+            },
+        },
+        ["QpartDB"] = {
+            62000,
+            57879,
+            57878,
+        },
+        ["Done"] = {
+            62000, 
+        },
+        ["DoneDB"] = {
+            62000,
+            57879,
+            57878,
+        },
+        ["GetFP"] = 99999,
+        ["SetHS"] = 62707,
+        ["UseHS"] = 34230,
+        ["UseFlightPath"] = 34230,
+        ["ExtraActionB"] = 1,
+        ["Gossip"] = 1,
+        ["ExtraLineText"] = "go West",
+        ["UseGlider"] = 1,
+        ["RaidIcon"] = 44919,
+        ["UseGarrisonHS"] = 34230,
+        ["ChromiePick"] = 9,
+        ["Button"] = {
+            ["33454-1"] = 106958,
+        },
+        ["ButtonSpellId"] = {
+            [161384] = "34461-2",
+        },
+        ["Trigger"] = {
+            ["y"] = 5524.1,
+            ["x"] = 4967.8,
+        },
+        ["CRange"] = 33815,
+        ["Range"] = 17.15,
+        ["SpecialETAHide"] = 1,
+        ["ETA"] = 55,
+        ["SpellTrigger"] = 342113,
+        ["Dontskipvid"] = 1,
+        ["TrigText"] = "1/2",
+        ["PickedLoa"] = 2,
+        ["TT"] = {
+            ["y"] = 5540.3,
+            ["x"] = 5013.1,
+        },
+    }, -- [1]
 ```
 
 [[Back to top]](#top)
