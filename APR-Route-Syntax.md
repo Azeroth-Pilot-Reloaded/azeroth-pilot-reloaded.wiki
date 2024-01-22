@@ -5,37 +5,67 @@
 * * *
 
 1. [Primary Steps](#PrimarySteps)
-   * [PickUp/PickUpDB](#pickup)
-   * [Qpart/QpartDB](#qpart)
-   * [QpartPart](#qpartpart)
-   * [CRange](#crange)
-   * [Done/DoneDB](#done)
-   * [GetFP](#getfp)
-   * [SetHS](#seths)
-   * [UseHS](#usehs)
-   * [UseGarrisonHS](#usegarrisonhs)
-   * [Treasure](#treasure)
-   * [UseFlightPath](#useflightpath)
-   * [DropQuest](#dropquest)
+    * [PickUp/PickUpDB](#pickup)
+    * [Qpart/QpartDB](#qpart)
+    * [QpartPart](#qpartpart)
+    * [Waypoint](#waypoint)
+    * [Done/DoneDB](#done)
+    * [GetFP](#getfp)
+    * [SetHS](#seths)
+    * [UseHS](#usehs)
+        * [UseGarrisonHS](#usegarrisonhs)
+        * [UseDalaHS](#)
+    * [Treasure](#treasure)
+    * [UseFlightPath](#useflightpath)
+        * [Boat](#)
+        * [NodeID](#)
+        * [Name](#)
+    * [DropQuest](#dropquest)
+        * [DroppableQuest](#)
+    * [ZoneDoneSave](#)
 2. [Optionals](#optionals)
-   * [ExtraLineText](#extralinetext)
-   * [RaidIcon](#raidicon)
-   * [Fillers](#fillers)
-   * [Button](#button)
-   * [ButtonSpellId](#buttonspellid)
-   * [Gossip](#gossip)
-   * [ExtraActionB](#extraactionb)
-   * [UseGlider](#useglider)
-   * [ETA](#eta)
-   * [SpecialETAHide](#specialetahide)
-   * [PickupDB/QpartDB/DoneDB](#pickupdb)
-   * [ChromiePick](#chromiepick)
-   * [BlockQuests](#blockquests)
-   * [LeaveQuest](#leavequest)
-   * [SpellTrigger](#spelltrigger)
-   * [Dontskipvid](#dontskipvid)
-   * [PickedLoa](#pickedloa)
-   * [BreadCrum](#breadcrum)
+    * [ExtraLineText](#extralinetext)
+        * [ExtraLine](#)
+    * [RaidIcon](#raidicon)
+    * [Fillers](#fillers)
+    * [Button](#button)
+    * [SpellButton](#spellButton)
+    * [Gossip](#gossip)
+    * [UseGlider](#useglider)
+    * [ETA](#eta)
+    * [SpecialETAHide](#specialetahide)
+    * [PickupDB/QpartDB/DoneDB](#pickupdb)
+    * [ChromiePick](#chromiepick)
+    * [LeaveQuest](#leavequest)
+    * [LeaveQuests](#)
+    * [SpellTrigger](#spelltrigger)
+    * [Dontskipvid](#dontskipvid)
+    * [PickedLoa](#pickedloa)
+    * [BreadCrum](#breadcrum)
+    * [Faction](#)
+    * [Race](#)
+    * [Gender](#)
+    * [Class](#)
+    * [HasAchievement](#)
+    * [DontHaveAchievement](#)
+    * [ExitTutorial](#)
+    * [QaskPopup](#)
+    * [UseDalaHS](#)
+    * [WarMode](#)
+    * [Grind](#)
+    * [ZoneStepTrigger](#)
+    * [Range](#)
+    * [Coord](#)
+    * [QuestLineSkip](#)
+    * [Group](#)
+    * [GroupTask](#)
+    * [LoaPick](#)
+    * [SpecialLeaveVehicle](#)
+    * [VehicleExit](#)
+    * [SpecialFlight](#)
+    * [Bloodlust](#)
+    * [InVehicle](#)
+    * [DoIHaveFlight](#)
 3. [Example Formatting](#exampleformatting)
 
 
@@ -49,23 +79,23 @@ For each step type, these are the sub-"units" needed:
 
 ### <a name="pickup">**PickUp/PickUpDB**</a>
 A step used to pick up a quest.
-* TT (coordinates)
-* PickUpDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
+* Coord (coordinates)
+* PickUpDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc).
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["PickUp"] = {
             99999,
         },
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
+            ["y"] = 9999.9,
         },
     },
 ```
 Sample with PickUpDB:
-```
+```lua
     { -- Step XXX
         ["PickUp"] = {
             99999,
@@ -74,9 +104,9 @@ Sample with PickUpDB:
             99999,
             88888,
         },
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
+            ["y"] = 9999.9,
         },
     },
 ```
@@ -84,32 +114,27 @@ Sample with PickUpDB:
 [[Back to top]](#top)
 
 ### <a name="qpart">**Qpart/QpartDB**</a>
-* TT (coordinates) = where the arrow points to, 
-* Trigger (coordinates) = spot where the arrow will disappear and 
-* Range = the range from Trigger that the arrow will disappear
-* QpartDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
+* Coord (coordinates) = where the arrow points to,
+* Range = the range from Coord that the arrow will disappear
+* QpartDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc).
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["Qpart"] = {
             [99999] = {
                 ["1"] = "1",
             },
         },
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
-        },
-        ["Trigger"] = {
             ["y"] = 9999.9,
-            ["x"] = 9999.9,
         },
         ["Range"] = 99,
     },
 ```
 Sample with QpartDB:
-```
+```lua
     { -- Step XXX
         ["Qpart"] = {
             [99999] = {
@@ -120,13 +145,9 @@ Sample with QpartDB:
             99999,
             88888,
         },
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
-        },
-        ["Trigger"] = {
             ["y"] = 9999.9,
-            ["x"] = 9999.9,
         },
         ["Range"] = 99,
     },
@@ -135,26 +156,21 @@ Sample with QpartDB:
 [[Back to top]](#top)
 
 ### <a name="qpartpart">**QpartPart**</a>
-* TT (coordinates) = where the arrow points to, 
-* Trigger (coordinates) = spot where the arrow will disappear and 
-* Range = the range from Trigger that the arrow will disappear
-* TrigText - Trigger Text: indicates the part of the Qpart being completed. E.g., use 1/3, 2/3, 3/3 as the argument. 
+* Coord (coordinates) = where the arrow points to,
+* Range = the range from Coord that the arrow will disappear
+* TrigText - Coord Text: indicates the part of the Qpart being completed. E.g., use 1/3, 2/3, 3/3 as the argument.
 
 Sample:
-```
+```lua
     { -- [Step XXX
         ["QpartPart"] = {
             [9999] = {
                 ["1"] = "1",
             },
         },
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
-        },
-        ["Trigger"] = {
             ["y"] = 9999.9,
-            ["x"] = 9999.9,
         },
         ["Range"] = 0.75,
         ["TrigText"] = "1/4",
@@ -163,23 +179,18 @@ Sample:
 
 [[Back to top]](#top)
 
-### <a name="crange">**CRange**</a>
-* TT = where the arrow will point to,
-* Trigger = spot where the arrow will disappear and
-* Range = the range from Trigger that the arrow will disappear
-* NOTE: Trigger + Range = where the CRange step will _complete_ and move to next step
+### <a name="waypoint">**Waypoint**</a>
+* Coord = where the arrow will point to,
+* Range = the range from Coord that the arrow will disappear
+* NOTE: Coord + Range = where the Waypoint step will _complete_ and move to next step
 
 Sample:
-```
+```lua
     { -- Step XXX
-        ["CRange"] = 99999,
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Waypoint"] = 99999,
+        ["Coord"] = {
             ["x"] = 9999.9,
-        },
-        ["Trigger"] = {
             ["y"] = 9999.9,
-            ["x"] = 9999.9,
         },
         ["Range"] = 99,
     },
@@ -188,23 +199,23 @@ Sample:
 [[Back to top]](#top)
 
 ### <a name="done">**Done/DoneDB**</a>
-* TT (coordinates)
-* DoneDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc). 
+* Coord (coordinates)
+* DoneDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc).
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["Done"] = {
             99999,
         },
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
+            ["y"] = 9999.9,
         },
     },
 ```
 Sample with DoneDB:
-```
+```lua
     { -- Step XXX
         ["Done"] = {
             99999,
@@ -213,9 +224,9 @@ Sample with DoneDB:
             99999,
             88888,
         },
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
+            ["y"] = 9999.9,
         },
     },
 ```
@@ -223,21 +234,16 @@ Sample with DoneDB:
 [[Back to top]](#top)
 
 ### <a name="getfp">**GetFP**</a>
-* TT (coordinates)
-* Trigger (coordinates)
+* Coord (coordinates)
 * Range
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["GetFP"] = 99999,
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
-        },
-        ["Trigger"] = {
             ["y"] = 9999.9,
-            ["x"] = 9999.9,
         },
         ["Range"] = 99,
     },
@@ -246,16 +252,16 @@ Sample:
 [[Back to top]](#top)
 
 ### <a name="seths">**SetHS**</a>
-* TT (coordinates)
+* Coord (coordinates)
 * HSZone (zoneID) (optional)
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["SetHS"] = 99999,
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
+            ["y"] = 9999.9,
         },
     },
 ```
@@ -263,15 +269,15 @@ Sample:
 [[Back to top]](#top)
 
 ### <a name="usehs">**UseHS**</a>
-* TT (coordinates)
+* Coord (coordinates)
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["UseHS"] = 99999,
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
+            ["y"] = 9999.9,
         },
     },
 ```
@@ -279,15 +285,15 @@ Sample:
 [[Back to top]](#top)
 
 ### <a name="usegarrisonhs">**UseGarrisonHS**</a>
-* TT (coordinates)
+* Coord (coordinates)
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["UseGarrisonHS"] = 99999,
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
+            ["y"] = 9999.9,
         },
     },
 ```
@@ -295,21 +301,16 @@ Sample:
 [[Back to top]](#top)
 
 ### <a name="treasure">**Treasure**</a>
-* TT (coordinates)
-* Trigger (coordinates)
+* Coord (coordinates)
 * Range
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["Treasure"] = 99999,
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
-        },
-        ["Trigger"] = {
             ["y"] = 9999.9,
-            ["x"] = 9999.9,
         },
         ["Range"] = 99,
     },
@@ -318,25 +319,22 @@ Sample:
 [[Back to top]](#top)
 
 ### <a name="useflightpath">**UseFlightPath**</a>
-* TT (coordinates)
+* Coord (coordinates)
 * Name (where to fly to)
 * RaidIcon (NPCid of flight master) - optional
 * Gossip = 1 (optional)
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["UseFlightPath"] = 99999,
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
-        },
-        ["Trigger"] = {
             ["y"] = 9999.9,
-            ["x"] = 9999.9,
         },
         ["Range"] = 99,
         ["Name"] = "Pinewood Post, Ohn'ahran Plains",
+        ["NodeID"] = 2798,
     },
 ```
 
@@ -344,19 +342,19 @@ Sample:
 
 ### <a name="dropquest">**DropQuest**</a> ###
 Used for a step where an NPC drops an item that starts a quest
-* TT (coordinates)
+* Coord (coordinates)
 * DroppableQuest (what mob drops the quest item)
     * Text (NPC Name)
     * Qid (quest ID of the quest given by the dropped item)
     * MobId (npcID of the mob that drops the item)
 
 Sample:
-```
+```lua
     { -- Step XXX
         ["DropQuest"] = 99999,
-        ["TT"] = {
-            ["y"] = 9999.9,
+        ["Coord"] = {
             ["x"] = 9999.9,
+            ["y"] = 9999.9,
         },
         ["DroppableQuest"] = {
             ["Text"] = "NPC Name",
@@ -379,29 +377,26 @@ Sample:
  - puts a skull icon on npcID
 ### <a name="fillers">Fillers</a>
 ### <a name="button">Button</a>
-### <a name="buttonspellid">ButtonSpellId</a>
+### <a name="spellButton">SpellButton</a>
 ### <a name="gossip">Gossip</a>
-### <a name="extraactionb">ExtraActionB</a>
 ### <a name="useglider">UseGlider</a>
 ### <a name="eta">ETA</a>
 - (afk timer); units=seconds
-### <a name="specialetahide">SpecialETAHide</a> 
+### <a name="specialetahide">SpecialETAHide</a>
 - hides timer to prevent QuestList from advancing (at least that is my guess-Pahonix); looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
-### <a name="pickupdb">PickupDB/QpartDB/DoneDB</a> 
+### <a name="pickupdb">PickupDB/QpartDB/DoneDB</a>
 - these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
-### <a name="chromiepick">ChromiePick</a> 
+### <a name="chromiepick">ChromiePick</a>
 - custom function for picking timeline at Chromie, accompanies PickUp step
-### <a name="blockquests">BlockQuests</a> 
-- does this prevent a quest from being picked up? Accompanies PickUp step at start of WoD route
-### <a name="leavequest">LeaveQuest</a> 
+### <a name="leavequest">LeaveQuest</a>
 - abandons a quest in QuestLog
-### <a name="spelltrigger">SpellTrigger</a> 
+### <a name="spelltrigger">SpellTrigger</a>
 - ???
-### <a name="dontskipvid">Dontskipvid</a> 
+### <a name="dontskipvid">Dontskipvid</a>
 - prevents cutscene skipping on that step
-### <a name="pickedloa">PickedLoa</a> 
+### <a name="pickedloa">PickedLoa</a>
 - BFA Horde specific - indicates steps to be completed depending on which Loa is selected. QuestIDs 47438 ([Picking a Side](https://wowhead.com/quest=47438))
-### <a name="breadcrum">BreadCrum</a> 
+### <a name="breadcrum">BreadCrum</a>
 - Indicates a step that can be skipped? Depends on certain quest(s) being already completed
 
 [[Back to top]](#top)
@@ -412,8 +407,8 @@ Sample:
 
 * * *
 
-```
-AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
+```lua
+AAP.RouteQuestStepList["Route_Name"] = {
     {
         ["PickUp"] = {
             33815, -- [1]
@@ -461,7 +456,7 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
             },
         },
         ["PickUp"] = {
-            62000, 
+            62000,
         },
         ["PickUpDB"] = {
             62000,
@@ -482,7 +477,7 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
             57878,
         },
         ["Done"] = {
-            62000, 
+            62000,
         },
         ["DoneDB"] = {
             62000,
@@ -493,7 +488,6 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
         ["SetHS"] = 62707,
         ["UseHS"] = 34230,
         ["UseFlightPath"] = 34230,
-        ["ExtraActionB"] = 1,
         ["Gossip"] = 1,
         ["ExtraLineText"] = "go West",
         ["UseGlider"] = 1,
@@ -503,14 +497,10 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
         ["Button"] = {
             ["33454-1"] = 106958,
         },
-        ["ButtonSpellId"] = {
+        ["spellButton"] = {
             [161384] = "34461-2",
         },
-        ["Trigger"] = {
-            ["y"] = 5524.1,
-            ["x"] = 4967.8,
-        },
-        ["CRange"] = 33815,
+        ["Waypoint"] = 33815,
         ["Range"] = 17.15,
         ["SpecialETAHide"] = 1,
         ["ETA"] = 55,
@@ -519,7 +509,7 @@ AAP.QuestStepList["525-DesMephisto-FrostfireRidge-p1"] = {
         ["TrigText"] = "1/2",
         ["PickedLoa"] = 2,
         ["BreadCrum"] = 99999
-        ["TT"] = {
+        ["Coord"] = {
             ["y"] = 5540.3,
             ["x"] = 5013.1,
         },
