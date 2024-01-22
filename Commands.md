@@ -3,7 +3,7 @@
 
 `/aap` will not work, as that is the suffix previously used with _Azeroth Auto Pilot._
 ***
-## Command list
+### Command list
 * `/apr` to open the options.
 * `/apr route` to open the route selection options.
 * `/apr skip` _(or `s`, `skippiedoodaa`)_ skips the current step that APR wants you to take. Particularly useful if something breaks, such as being unable to see a quest NPC.
