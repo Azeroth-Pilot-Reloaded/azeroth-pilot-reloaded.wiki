@@ -49,7 +49,6 @@
     * [HasAchievement](#)
     * [DontHaveAchievement](#)
     * [ExitTutorial](#)
-    * [QaskPopup](#)
     * [UseDalaHS](#)
     * [WarMode](#)
     * [Grind](#)
