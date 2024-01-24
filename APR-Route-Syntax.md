@@ -66,6 +66,7 @@
     * [Bloodlust](#)
     * [InVehicle](#)
     * [DoIHaveFlight](#)
+    * [NoAutoFlightMap](#)
 3. [Example Formatting](#exampleformatting)
 
 
