@@ -67,6 +67,7 @@
     * [InVehicle](#)
     * [DoIHaveFlight](#)
     * [NoAutoFlightMap](#)
+    * [DenyNPC](#)
 3. [Example Formatting](#exampleformatting)
 
 
