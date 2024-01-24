@@ -68,6 +68,7 @@
     * [DoIHaveFlight](#)
     * [NoAutoFlightMap](#)
     * [DenyNPC](#)
+    * [TrigText](#)
 3. [Example Formatting](#exampleformatting)
 
 
