@@ -69,6 +69,7 @@
     * [NoAutoFlightMap](#)
     * [DenyNPC](#)
     * [TrigText](#)
+    * [Emote](#)
 3. [Example Formatting](#exampleformatting)
 
 
