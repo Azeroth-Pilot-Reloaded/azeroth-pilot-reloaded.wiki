@@ -401,6 +401,7 @@ Sample:
 ### <a name="gossip">Gossip</a>
 ### <a name="gossipoptionids">GossipOptionIDs</a>
  - allows use of multiple GossipOptionIDs on the same step
+
 Sample:
 ```lua
 { Qpart = { [57977] = { 2 } }, GossipOptionIDs = { 52974, 52975, 52976, 52977 }, Fillers = { [57264] = { 1 } }, Range = 0.61, Coord = { y = -4236.3, x = -5284.7 } }, }, -- [1]
