@@ -14,7 +14,7 @@
     * [SetHS](#seths)
     * [UseHS](#usehs)
         * [UseGarrisonHS](#usegarrisonhs)
-        * [UseDalaHS](#)
+        * [UseDalaHS](#usedalahs)
     * [Treasure](#treasure)
     * [UseFlightPath](#useflightpath)
         * [Boat](#)
@@ -31,6 +31,7 @@
     * [Button](#button)
     * [SpellButton](#spellButton)
     * [Gossip](#gossip)
+	* [GossipOptionIDs](#gossipoptionids)
     * [UseGlider](#useglider)
     * [ETA](#eta)
     * [SpecialETAHide](#specialetahide)
@@ -49,7 +50,6 @@
     * [HasAchievement](#)
     * [DontHaveAchievement](#)
     * [ExitTutorial](#)
-    * [UseDalaHS](#)
     * [WarMode](#)
     * [Grind](#)
     * [ZoneStepTrigger](#)
@@ -304,6 +304,22 @@ Sample:
 
 [[Back to top]](#top)
 
+### <a name="usedalahs">**UseDalaHS**</a>
+* Coord (coordinates)
+
+Sample:
+```lua
+    { -- Step XXX
+        ["UseDalaHS"] = 99999,
+        ["Coord"] = {
+            ["x"] = 9999.9,
+            ["y"] = 9999.9,
+        },
+    },
+```
+
+[[Back to top]](#top)
+
 ### <a name="treasure">**Treasure**</a>
 * Coord (coordinates)
 * Range
@@ -383,6 +399,12 @@ Sample:
 ### <a name="button">Button</a>
 ### <a name="spellButton">SpellButton</a>
 ### <a name="gossip">Gossip</a>
+### <a name="gossipoptionids">GossipOptionIDs</a>
+ - allows use of multiple GossipOptionIDs on the same step
+Sample:
+```lua
+{ Qpart = { [57977] = { 2 } }, GossipOptionIDs = { 52974, 52975, 52976, 52977 }, Fillers = { [57264] = { 1 } }, Range = 0.61, Coord = { y = -4236.3, x = -5284.7 } }, }, -- [1]
+```
 ### <a name="useglider">UseGlider</a>
 ### <a name="eta">ETA</a>
 - (afk timer); units=seconds
@@ -517,7 +539,7 @@ AAP.RouteQuestStepList["Route_Name"] = {
             ["y"] = 5540.3,
             ["x"] = 5013.1,
         },
-    }, -- [1]
+{ Qpart = { [57977] = { 2 } },GossipOptionIDs = { 52974, 52975, 52976, 52977 }, Fillers = { [57264] = { 1 } },Range = 0.61,Coord = { y = -4236.3, x = -5284.7 } },}, -- [1]
 ```
 
 [[Back to top]](#top)
