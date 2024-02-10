@@ -70,6 +70,7 @@
     * [DenyNPC](#)
     * [TrigText](#)
     * [Emote](#)
+    * [InstanceQuest](#)
 3. [Example Formatting](#exampleformatting)
 
 
