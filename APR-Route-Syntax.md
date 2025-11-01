@@ -53,6 +53,8 @@
 | `NpcDismount` | Waits for a specific NPC to dismount the player. | `NpcDismount = 43733` |
 | `ResetRoute` | Displays a popup to reset the current route. | `ResetRoute = true` |
 | `Emote` | Requires performing an emote on a target. | `Emote = "salute"` |
+| `ChromiePick` | Selects a specific timeline from Chromie using its ID. | `ChromiePick = 8` |
+| `BuyMerchant` | Prompts the user to buy items from a merchant. Can be used as `main` or `secondary` action. | `BuyMerchant = { { itemID = 193890, quantity = 1, questID = 66680 } }` |
 | `RouteCompleted` | Marks the route as finished and triggers final actions. Must always be the last step of a route. | `RouteCompleted = true` |
 
 ---
@@ -95,6 +97,8 @@
 | `UseGlider` | Displays available gliders for controlled jumps. | `UseGlider = true` |
 | `DenyNPC` | The ID of an NPC whose gossip should be closed automatically (used for anti-error handling). | `DenyNPC = 209914` |
 | `RaidIcon` | The ID of an NPC to mark with a raid icon. | `RaidIcon = 241743` |
+| `GossipOptionIDs` | Automates gossip selection by specific option IDs. Use `main` for primary (talk-to-NPC) or `secondary` for follow-up actions like quest turn-ins. | `GossipOptionIDs = { 51901, 51902 }` |
+| `Dontskipvid` | Optional flag to prevent automatic skipping of cutscenes or videos. | `Dontskipvid = true` |
 
 ---
 
@@ -181,4 +185,3 @@
 {
     RouteCompleted = true,
 }
-```
