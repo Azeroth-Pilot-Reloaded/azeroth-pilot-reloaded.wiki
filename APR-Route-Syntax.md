@@ -1,547 +1,167 @@
-* * *
+# Azeroth Pilot Reloaded — Step Options Reference
 
-# <a name="Table_of_Contents">Table of Contents</a>
+---
 
-* * *
+## Table of Contents
+1. [Action / Progression Options](#action--progression-options)
+2. [Navigation and Targeting](#navigation-and-targeting)
+3. [Automation and Display](#automation-and-display)
+4. [Filters and Conditions](#filters-and-conditions)
+5. [Miscellaneous and Legacy](#miscellaneous-and-legacy)
+6. [Example Step](#example-step)
 
-1. [Primary Steps](#PrimarySteps)
-    * [PickUp/PickUpDB](#pickup)
-    * [Qpart/QpartDB](#qpart)
-    * [QpartPart](#qpartpart)
-    * [Waypoint](#waypoint)
-    * [Done/DoneDB](#done)
-    * [GetFP](#getfp)
-    * [SetHS](#seths)
-    * [UseHS](#usehs)
-        * [UseGarrisonHS](#usegarrisonhs)
-        * [UseDalaHS](#usedalahs)
-    * [Treasure](#treasure)
-    * [UseFlightPath](#useflightpath)
-        * [Boat](#)
-        * [NodeID](#)
-        * [Name](#)
-    * [DropQuest](#dropquest)
-        * [DroppableQuest](#)
-    * [ZoneDoneSave](#)
-2. [Optionals](#optionals)
-    * [ExtraLineText](#extralinetext)
-        * [ExtraLine](#)
-    * [RaidIcon](#raidicon)
-    * [Fillers](#fillers)
-    * [Button](#button)
-    * [SpellButton](#spellButton)
-    * [Gossip](#gossip)
-	* [GossipOptionIDs](#gossipoptionids)
-    * [UseGlider](#useglider)
-    * [ETA](#eta)
-    * [SpecialETAHide](#specialetahide)
-    * [PickupDB/QpartDB/DoneDB](#pickupdb)
-    * [ChromiePick](#chromiepick)
-    * [LeaveQuest](#leavequest)
-    * [LeaveQuests](#)
-    * [SpellTrigger](#spelltrigger)
-    * [Dontskipvid](#dontskipvid)
-    * [PickedLoa](#pickedloa)
-    * [BreadCrum](#breadcrum)
-    * [Faction](#)
-    * [Race](#)
-    * [Gender](#)
-    * [Class](#)
-    * [HasAchievement](#)
-    * [DontHaveAchievement](#)
-    * [ExitTutorial](#)
-    * [WarMode](#)
-    * [Grind](#)
-    * [ZoneStepTrigger](#)
-    * [Range](#)
-    * [Coord](#)
-    * [NoArrow](#)
-    * [QuestLineSkip](#)
-    * [Group](#)
-    * [GroupTask](#)
-    * [LoaPick](#)
-    * [SpecialLeaveVehicle](#)
-    * [VehicleExit](#)
-    * [SpecialFlight](#)
-    * [Bloodlust](#)
-    * [InVehicle](#)
-    * [DoIHaveFlight](#)
-    * [NoAutoFlightMap](#)
-    * [DenyNPC](#)
-    * [TrigText](#)
-    * [Emote](#)
-    * [InstanceQuest](#)
-3. [Example Formatting](#exampleformatting)
+---
 
+## Action / Progression Options
 
-* * *
+| Option | Description | Expected Syntax |
+| --- | --- | --- |
+| `ExitTutorial` | Exile’s Reach specific step that auto-skips if the exit quest is no longer tracked. | `ExitTutorial = 59985` |
+| `PickUp` | List of quest IDs to pick up. The step remains active until all quests are in the log. | `PickUp = { 12345, 67890 }` |
+| `PickUpDB` | Alternative quest IDs (class/faction variants). The step validates if any listed quest is active or completed. | `PickUpDB = { 12345, 54321 }` |
+| `DropQuest` | Quest dropped from mobs. The step points to the target until the quest ID becomes active or completed. | `DropQuest = 48876` |
+| `Qpart` | Quest objectives to complete, mapped by quest ID and objective index. | `Qpart = { [12345] = { 1, 2 } }` |
+| `QpartDB` | Alternative quest IDs for the same `Qpart` block. | `QpartDB = { 12345, 12346 }` |
+| `QpartPart` | Variant of `Qpart` that validates progressively using text triggers (`TrigText`). | `QpartPart = { [12345] = { 1 } }` |
+| `Fillers` | Optional side objectives (same syntax as `Qpart`). Fillers are quests you can progress during any step but are not required to complete it. When a step later defines a matching `Qpart`, any already completed filler objectives are automatically validated. | `Fillers = { [49529] = { 1 }, [49897] = { 1 } }` |
+| `Done` | Quests to turn in. The step completes once all listed quests are handed in. | `Done = { 12345, 12400 }` |
+| `DoneDB` | Alternative quest IDs counted as the same completion. | `DoneDB = { 12345, 54321 }` |
+| `Treasure` | Treasure or vignette quest. The step skips once the ID is flagged as completed. | `Treasure = 56789` |
+| `Group` | Marks an optional group quest and shows a popup (`QuestId`, `Number`). | `Group = { QuestId = 51384, Number = 3 }` |
+| `GroupTask` | Associates the step with `WantedQuestList` to store the player’s decision for a group quest. | `GroupTask = 51384` |
+| `Scenario` | Fine tracking of a scenario criterion (`scenarioID`, `stepID`, etc.). | `Scenario = { scenarioID = 2319, stepID = 4, criteriaID = 162345, criteriaIndex = 1 }` |
+| `EnterScenario` | Guides the player to the scenario entrance (map ID). | `EnterScenario = 2165` |
+| `DoScenario` | Indicates that the player should complete the scenario; manages arrow and criteria if `Qpart` is present. | `DoScenario = 2165` |
+| `LeaveScenario` | Prompts to exit the scenario if it’s completed but the player is still inside. | `LeaveScenario = 2165` |
+| `DroppableQuest` | Describes a mob that drops a quest-starting item. | `DroppableQuest = { Qid = 41234, MobId = 133713, Text = "Fel Marauder" }` |
+| `SetHS` | Step to set the Hearthstone. | `SetHS = 31732` |
+| `UseHS` | Step to use the Hearthstone. | `UseHS = 31732` |
+| `UseDalaHS` | Dalaran Hearthstone variant. | `UseDalaHS = 44184` |
+| `UseGarrisonHS` | Garrison Hearthstone variant. | `UseGarrisonHS = 110560` |
+| `UseItem` | Step requiring the use of a specific quest item. | `UseItem = { questID = 42008, itemID = 173430, itemSpellID = 254294 }` |
+| `UseSpell` | Requires casting a specific spell tied to a quest. | `UseSpell = { questID = 42476, spellID = 193759 }` |
+| `UseFlightPath` | Step for using a flight master. Validates once the flight is complete. | `UseFlightPath = 39580` |
+| `GetFP` | Learn a flight path node. | `GetFP = 2395` |
+| `LearnProfession` | Checks if a specific profession spell is learned. | `LearnProfession = 2259` |
+| `LootItem` | Checks for a quest item in inventory and displays its name until obtained. | `LootItem = 13262` |
+| `WarMode` | Instructs to enable War Mode through the related quest. | `WarMode = 60361` |
+| `Grind` | Requires reaching a specific player level before proceeding. | `Grind = 60` |
+| `RouteCompleted` | Marks the route as finished and triggers final actions. | `RouteCompleted = 1` |
+| `LeaveQuest` | Abandons a single quest from the quest log. | `LeaveQuest = 38254` |
+| `LeaveQuests` | Abandons multiple quests. | `LeaveQuests = { 38254, 38257 }` |
+| `VehicleExit` | Forces exiting a vehicle. | `VehicleExit = true` |
+| `MountVehicle` | Automatically validates when a mount event is detected. | `MountVehicle = 1` |
+| `NpcDismount` | Waits for a specific NPC to dismount the player. | `NpcDismount = 43733` |
+| `ResetRoute` | Displays a popup to reset the current route. | `ResetRoute = true` |
+| `Emote` | Requires performing an emote on a target. | `Emote = "salute"` |
 
-## <a name="Primary Steps">Primary Steps</a>
+---
 
-* * *
+## Navigation and Targeting
 
-For each step type, these are the sub-"units" needed:
+| Option | Description | Expected Syntax |
+| --- | --- | --- |
+| `Coord` | World coordinates used by the arrow (`x`, `y` in WoW units). | `Coord = { x = 4298.4, y = -864.1 }` |
+| `Zone` | Expected map ID for validation. | `Zone = 627` |
+| `Range` | Distance in yards from `Coord` to consider the location reached. | `Range = 45` |
+| `ZoneStepTrigger` | Automatically validates the step when entering a defined zone radius. | `ZoneStepTrigger = { x = 4098.2, y = -712.4, Range = 25 }` |
+| `Waypoint` | Quest-related waypoint displayed until completion. | `Waypoint = 44543` |
+| `WaypointDB` | Alternative waypoint quests that allow skipping if already completed. | `WaypointDB = { 44543, 44544 }` |
+| `NodeID` | Flight path node ID to use/display. | `NodeID = 1719` |
+| `Name` | Custom name for the flight node if `NodeID` is unknown. | `Name = "Krasus' Landing"` |
+| `Boat` | Changes travel instruction to “Take the boat” instead of “Take flight path”. | `Boat = true` |
+| `NoArrow` | Hides the navigation arrow for this step. | `NoArrow = true` |
+| `NoAutoFlightMap` | Prevents automatic flight/gossip selection for this step. | `NoAutoFlightMap = true` |
+| `InstanceQuest` | Marks step as taking place inside an instance. | `InstanceQuest = true` |
+| `IsAdventureMap` | Allows auto-accepting quests from the Adventure Map. | `IsAdventureMap = true` |
+| `ETA` | Estimated AFK timer duration (seconds). | `ETA = 75` |
+| `GossipETA` | Starts an AFK timer after gossip confirmation. | `GossipETA = 45` |
+| `SpecialETAHide` | Hides AFK timer even if `ETA` is set. | `SpecialETAHide = true` |
 
-### <a name="pickup">**PickUp/PickUpDB**</a>
-A step used to pick up a quest.
-* Coord (coordinates)
-* PickUpDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc).
+---
 
-Sample:
-```lua
-    { -- Step XXX
-        ["PickUp"] = {
-            99999,
-        },
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-    },
-```
-Sample with PickUpDB:
-```lua
-    { -- Step XXX
-        ["PickUp"] = {
-            99999,
-        },
-        ["PickUpDB"] = {
-            99999,
-            88888,
-        },
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-    },
-```
+## Automation and Display
 
-[[Back to top]](#top)
+| Option | Description | Expected Syntax |
+| --- | --- | --- |
+| `Buffs` | List of buff spell IDs to recommend. | `Buffs = { { spellId = 311103, tooltipMessage = "FRESHLEAF_BUFF" } }` |
+| `Button` | Associates items to use with quest objectives (`"QuestID-Objective"` → `itemID`). Buttons can be used on **Qpart** or **Fillers**, and also on other step types (`PickUp`, `Done`) by using only the quest ID without an objective index. | `Button = { ["30778-1"] = 81356 }` |
+| `SpellButton` | Creates a spell button for a quest objective (`"QuestID-Objective"` → `spellID`). Like `Button`, it can be used on **Qpart**, **Fillers**, or on other steps (`PickUp`, `Done`) using only the quest ID. | `SpellButton = { ["49939-1"] = 294197 }` |
+| `SpellTrigger` | Automatically completes the step when the given spell is cast. | `SpellTrigger = 306719` |
+| `ExtraActionB` | Prompts use of the special action button (bonus bar). | `ExtraActionB = true` |
+| `ExtraLine` | (Legacy) Internal helper for custom guide messages. | `ExtraLine = 13544` |
+| `ExtraLineText*` | Additional text lines (`ExtraLineText`, `ExtraLineText1`, etc.), resolved from locales or remote data. | `ExtraLineText1 = "USE_HEARTHSTONE"` |
+| `TrigText*` | Text fragments used as completion triggers (`TrigText`, `TrigText2`, …). | `TrigText = "Restore the console"` |
+| `Bloodlust` | Adds a reminder to use Heroism/Bloodlust. | `Bloodlust = true` |
+| `InVehicle` | Indicates vehicle status (`1` = enter, `2` = stay). | `InVehicle = 1` |
+| `UseGlider` | Displays available gliders for controlled jumps. | `UseGlider = true` |
+| `Gossip` | (Legacy) Automatically selects the nth gossip option (visual order). | `Gossip = 2` |
+| `GossipOptionIDs` | Explicitly selects one or more gossip entries by ID. | `GossipOptionIDs = { 48518, 48519 }` |
+| `ChromiePick` | Chooses the corresponding Chromie Time campaign (`expansion ID`). | `ChromiePick = 15` |
+| `DenyNPC` | Immediately closes gossip with a specific NPC (error prevention). | `DenyNPC = 209914` |
+| `RaidIcon` | Marks the specified NPC with a raid icon. | `RaidIcon = 241743` |
 
-### <a name="qpart">**Qpart/QpartDB**</a>
-* Coord (coordinates) = where the arrow points to,
-* Range = the range from Coord that the arrow will disappear
-* QpartDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc).
+---
 
-Sample:
-```lua
-    { -- Step XXX
-        ["Qpart"] = {
-            [99999] = {
-                ["1"] = "1",
-            },
-        },
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-        ["Range"] = 99,
-    },
-```
-Sample with QpartDB:
-```lua
-    { -- Step XXX
-        ["Qpart"] = {
-            [99999] = {
-                ["1"] = "1",
-            },
-        },
-        ["QpartDB"] = {
-            99999,
-            88888,
-        },
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-        ["Range"] = 99,
-    },
-```
+## Filters and Conditions
 
-[[Back to top]](#top)
+| Option | Description | Expected Syntax |
+| --- | --- | --- |
+| `Faction` | Restricts step to a specific faction (`"Alliance"` or `"Horde"`). | `Faction = "Horde"` |
+| `Race` | Restricts step to listed races. | `Race = { "Orc", "Troll" }` |
+| `Gender` | Restricts to a gender (`1` neutral, `2` male, `3` female). | `Gender = 3` |
+| `Class` | Restricts step to specific classes. | `Class = { "HUNTER", "ROGUE" }` |
+| `HasAchievement` | Requires a specific achievement to be completed. | `HasAchievement = 12593` |
+| `DontHaveAchievement` | Visible only if the achievement is missing. | `DontHaveAchievement = 9924` |
+| `HasAura` | Checks if a specific buff is active. | `HasAura = 178207` |
+| `DontHaveAura` | Checks if a specific buff is missing. | `DontHaveAura = 32182` |
+| `HasSpell` | Requires knowing a specific spell (mount, ability, etc.). | `HasSpell = 34090` |
+| `IsOneOfQuestsCompleted` | Skips the step if any listed quest is completed. | `IsOneOfQuestsCompleted = { 31588, 31589 }` |
+| `IsOneOfQuestsUncompleted` | Displays only if at least one quest is uncompleted. | `IsOneOfQuestsUncompleted = { 31588, 31589 }` |
+| `IsOneOfQuestsCompletedOnAccount` | Checks completion across the account. | `IsOneOfQuestsCompletedOnAccount = { 49929, 49930 }` |
+| `IsOneOfQuestsUncompletedOnAccount` | Displays if none of the quests are completed on the account. | `IsOneOfQuestsUncompletedOnAccount = { 49929, 49930 }` |
+| `IsQuestsCompleted` | All listed quests must be completed. | `IsQuestsCompleted = { 31821, 31822 }` |
+| `IsQuestsUncompleted` | At least one listed quest must be incomplete. | `IsQuestsUncompleted = { 31821, 31822 }` |
+| `IsQuestsCompletedOnAccount` | Account-wide version of `IsQuestsCompleted`. | `IsQuestsCompletedOnAccount = { 49929, 49930 }` |
+| `IsQuestsUncompletedOnAccount` | Account-wide version of `IsQuestsUncompleted`. | `IsQuestsUncompletedOnAccount = { 49929, 49930 }` |
+| `QuestLineSkip` | Prevents group popup if a questline is intentionally skipped. | `QuestLineSkip = 51226` |
+| `PickedLoa` | Specifies the chosen Loa in Zandalar (`1` = Bwonsamdi, `2` = Rezan). | `PickedLoa = 1` |
+| `IsCampaignQuest` | Marks the step as part of a campaign. | `IsCampaignQuest = true` |
 
-### <a name="qpartpart">**QpartPart**</a>
-* Coord (coordinates) = where the arrow points to,
-* Range = the range from Coord that the arrow will disappear
-* TrigText - Coord Text: indicates the part of the Qpart being completed. E.g., use 1/3, 2/3, 3/3 as the argument.
+---
 
-Sample:
-```lua
-    { -- [Step XXX
-        ["QpartPart"] = {
-            [9999] = {
-                ["1"] = "1",
-            },
-        },
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-        ["Range"] = 0.75,
-        ["TrigText"] = "1/4",
-    },
-```
+## Miscellaneous and Legacy
 
-[[Back to top]](#top)
+| Option | Description | Expected Syntax |
+| --- | --- | --- |
+| `_index` | Internal index auto-generated during route packaging (do not modify manually). | `_index = 128` |
 
-### <a name="waypoint">**Waypoint**</a>
-* Coord = where the arrow will point to,
-* Range = the range from Coord that the arrow will disappear
-* NOTE: Coord + Range = where the Waypoint step will _complete_ and move to next step
+---
 
-Sample:
-```lua
-    { -- Step XXX
-        ["Waypoint"] = 99999,
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-        ["Range"] = 99,
-    },
-```
-
-[[Back to top]](#top)
-
-### <a name="done">**Done/DoneDB**</a>
-* Coord (coordinates)
-* DoneDB (optional) - used when there are multiple questIDs for the same quest (different faction/classes/etc).
-
-Sample:
-```lua
-    { -- Step XXX
-        ["Done"] = {
-            99999,
-        },
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-    },
-```
-Sample with DoneDB:
-```lua
-    { -- Step XXX
-        ["Done"] = {
-            99999,
-        },
-        ["DoneDB"] = {
-            99999,
-            88888,
-        },
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-    },
-```
-
-[[Back to top]](#top)
-
-### <a name="getfp">**GetFP**</a>
-* Coord (coordinates)
-* Range
-
-Sample:
-```lua
-    { -- Step XXX
-        ["GetFP"] = 99999,
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-        ["Range"] = 99,
-    },
-```
-
-[[Back to top]](#top)
-
-### <a name="seths">**SetHS**</a>
-* Coord (coordinates)
-* HSZone (zoneID) (optional)
-
-Sample:
-```lua
-    { -- Step XXX
-        ["SetHS"] = 99999,
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-    },
-```
-
-[[Back to top]](#top)
-
-### <a name="usehs">**UseHS**</a>
-* Coord (coordinates)
-
-Sample:
-```lua
-    { -- Step XXX
-        ["UseHS"] = 99999,
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-    },
-```
-
-[[Back to top]](#top)
-
-### <a name="usegarrisonhs">**UseGarrisonHS**</a>
-* Coord (coordinates)
-
-Sample:
-```lua
-    { -- Step XXX
-        ["UseGarrisonHS"] = 99999,
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-    },
-```
-
-[[Back to top]](#top)
-
-### <a name="usedalahs">**UseDalaHS**</a>
-* Coord (coordinates)
-
-Sample:
-```lua
-    { -- Step XXX
-        ["UseDalaHS"] = 99999,
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-    },
-```
-
-[[Back to top]](#top)
-
-### <a name="treasure">**Treasure**</a>
-* Coord (coordinates)
-* Range
-
-Sample:
-```lua
-    { -- Step XXX
-        ["Treasure"] = 99999,
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-        ["Range"] = 99,
-    },
-```
-
-[[Back to top]](#top)
-
-### <a name="useflightpath">**UseFlightPath**</a>
-* Coord (coordinates)
-* Name (where to fly to)
-* RaidIcon (NPCid of flight master) - optional
-* Gossip = 1 (optional)
-
-Sample:
-```lua
-    { -- Step XXX
-        ["UseFlightPath"] = 99999,
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-        ["Range"] = 99,
-        ["Name"] = "Pinewood Post, Ohn'ahran Plains",
-        ["NodeID"] = 2798,
-    },
-```
-
-[[Back to top]](#top)
-
-### <a name="dropquest">**DropQuest**</a> ###
-Used for a step where an NPC drops an item that starts a quest
-* Coord (coordinates)
-* DroppableQuest (what mob drops the quest item)
-    * Text (NPC Name)
-    * Qid (quest ID of the quest given by the dropped item)
-    * MobId (npcID of the mob that drops the item)
-
-Sample:
-```lua
-    { -- Step XXX
-        ["DropQuest"] = 99999,
-        ["Coord"] = {
-            ["x"] = 9999.9,
-            ["y"] = 9999.9,
-        },
-        ["DroppableQuest"] = {
-            ["Text"] = "NPC Name",
-            ["Qid"] = 99999,
-            ["MobId"] = 999999,
-        },
-    },
-```
-
-[[Back to top]](#top)
-
-* * *
-
-## <a name="optionals">**Optionals:**</a>
-
-* * *
-
-### <a name="extralinetext">ExtraLineText</a>
-### <a name="raidicon">RaidIcon</a>
- - puts a skull icon on npcID
-### <a name="fillers">Fillers</a>
-### <a name="button">Button</a>
-### <a name="spellButton">SpellButton</a>
-### <a name="gossip">Gossip</a>
-### <a name="gossipoptionids">GossipOptionIDs</a>
- - allows use of multiple GossipOptionIDs on the same step
-
-Sample:
-```lua
-{ Qpart = { [57977] = { 2 } }, GossipOptionIDs = { 52974, 52975, 52976, 52977 }, Fillers = { [57264] = { 1 } }, Range = 0.61, Coord = { y = -4236.3, x = -5284.7 } }, }, -- [1]
-```
-### <a name="useglider">UseGlider</a>
-### <a name="eta">ETA</a>
-- (afk timer); units=seconds
-### <a name="specialetahide">SpecialETAHide</a>
-- hides timer to prevent QuestList from advancing (at least that is my guess-Pahonix); looks like is needed on current step and next step like a toggle on/off, though apparently not always?)
-### <a name="pickupdb">PickupDB/QpartDB/DoneDB</a>
-- these are used when there are multiple questIDs for the same quest (different faction/classes/etc). They accompany a Pickup/Qpart/Done in the same step.
-### <a name="chromiepick">ChromiePick</a>
-- custom function for picking timeline at Chromie, accompanies PickUp step
-### <a name="leavequest">LeaveQuest</a>
-- abandons a quest in QuestLog
-### <a name="spelltrigger">SpellTrigger</a>
-- ???
-### <a name="dontskipvid">Dontskipvid</a>
-- prevents cutscene skipping on that step
-### <a name="pickedloa">PickedLoa</a>
-- BFA Horde specific - indicates steps to be completed depending on which Loa is selected. QuestIDs 47438 ([Picking a Side](https://wowhead.com/quest=47438))
-### <a name="breadcrum">BreadCrum</a>
-- Indicates a step that can be skipped? Depends on certain quest(s) being already completed
-
-[[Back to top]](#top)
-
-* * *
-
-## <a name="exampleformatting">Example Formatting</a>
-
-* * *
+## Example Step
 
 ```lua
-AAP.RouteQuestStepList["Route_Name"] = {
-    {
-        ["PickUp"] = {
-            33815, -- [1]
-        },
-        ["PickUp"] = {
-            34592, -- [1]
-            34375, -- [2]
-        },
-        ["Done"] = {
-            33868, -- [1]
-        },
-        ["Done"] = {
-            34592, -- [1]
-            34375, -- [2]
-        },
-        ["Qpart"] = {
-            [34364] = {
-                ["1"] = "1",
-            },
-        },
-        ["Qpart"] = {
-            [34592] = {
-                ["1"] = "1",
-            },
-            [34375] = {
-                ["1"] = "1",
-            },
-        },
-        ["QpartPart"] = {
-            [9999] = {
-                ["1"] = "1",
-            },
-        },
-        ["Fillers"] = {
-            [34822] = {
-                ["1"] = "1",
-            },
-        },
-        ["Fillers"] = {
-            [33119] = {
-                ["1"] = "1",
-            },
-            [33898] = {
-                ["1"] = "1",
-            },
-        },
-        ["PickUp"] = {
-            62000,
-        },
-        ["PickUpDB"] = {
-            62000,
-            57879,
-            57878,
-        },
-        ["Qpart"] = {
-            [62000] = {
-                ["1"] = "1",
-                ["2"] = "2",
-                ["3"] = "3",
-                ["4"] = "4",
-            },
-        },
-        ["QpartDB"] = {
-            62000,
-            57879,
-            57878,
-        },
-        ["Done"] = {
-            62000,
-        },
-        ["DoneDB"] = {
-            62000,
-            57879,
-            57878,
-        },
-        ["GetFP"] = 99999,
-        ["SetHS"] = 62707,
-        ["UseHS"] = 34230,
-        ["UseFlightPath"] = 34230,
-        ["Gossip"] = 1,
-        ["ExtraLineText"] = "go West",
-        ["UseGlider"] = 1,
-        ["RaidIcon"] = 44919,
-        ["UseGarrisonHS"] = 34230,
-        ["ChromiePick"] = 9,
-        ["Button"] = {
-            ["33454-1"] = 106958,
-        },
-        ["spellButton"] = {
-            [161384] = "34461-2",
-        },
-        ["Waypoint"] = 33815,
-        ["Range"] = 17.15,
-        ["SpecialETAHide"] = 1,
-        ["ETA"] = 55,
-        ["SpellTrigger"] = 342113,
-        ["Dontskipvid"] = 1,
-        ["TrigText"] = "1/2",
-        ["PickedLoa"] = 2,
-        ["BreadCrum"] = 99999
-        ["Coord"] = {
-            ["y"] = 5540.3,
-            ["x"] = 5013.1,
-        },
-{ Qpart = { [57977] = { 2 } },GossipOptionIDs = { 52974, 52975, 52976, 52977 }, Fillers = { [57264] = { 1 } },Range = 0.61,Coord = { y = -4236.3, x = -5284.7 } },}, -- [1]
-```
-
-[[Back to top]](#top)
+{
+    Qpart = { [30781] = { 1 } },
+    Coord = { x = 2205.4, y = 1826 },
+    Fillers = { [30778] = { 1 }, [30779] = { 1 }, [30780] = { 1 } },
+    Button = { ["30778-1"] = 81356 },
+    Zone = 388,
+    _index = 29,
+},
+{
+    Done = { 30796, 30797 },
+    Coord = { x = 1224, y = 3584.7 },
+    Button = { ["30796"] = 81712 },
+    ExtraLineText = "USE_THE_TONGUE_BA_SHON_TO_SPAWN_NPC",
+    Zone = 379,
+    _index = 189,
+},
+{
+    PickUp = { 30799 },
+    Coord = { x = 1224, y = 3584.7 },
+    Button = { ["30799"] = 81712 },
+    ExtraLineText = "USE_THE_TONGUE_BA_SHON_TO_SPAWN_NPC",
+    Zone = 379,
+    _index = 190,
+}
