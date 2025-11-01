@@ -50,7 +50,7 @@
 | `LeaveQuests` | Abandons multiple quests. | `LeaveQuests = { 38254, 38257 }` |
 | `VehicleExit` | Forces exiting a vehicle. | `VehicleExit = true` |
 | `MountVehicle` | Automatically validates when a mount event is detected. | `MountVehicle = true` |
-| `NpcDismount` | Waits for a specific NPC to dismount the player. | `NpcDismount = 43733` |
+| `NpcDismount` | Automatically dismount to talk to the npc | `NpcDismount = 43733` |
 | `ResetRoute` | Displays a popup to reset the current route. | `ResetRoute = true` |
 | `Emote` | Requires performing an emote on a target. | `Emote = "salute"` |
 | `ChromiePick` | Selects a specific timeline from Chromie using its ID. | `ChromiePick = 8` |
