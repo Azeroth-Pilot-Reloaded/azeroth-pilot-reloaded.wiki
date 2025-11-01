@@ -46,14 +46,14 @@
 | `LootItem` | Checks for a quest item in inventory and displays its name until obtained. | `LootItem = 13262` |
 | `WarMode` | Instructs to enable War Mode through the related quest. | `WarMode = 60361` |
 | `Grind` | Requires reaching a specific player level before proceeding. | `Grind = 60` |
-| `RouteCompleted` | Marks the route as finished and triggers final actions. | `RouteCompleted = 1` |
 | `LeaveQuest` | Abandons a single quest from the quest log. | `LeaveQuest = 38254` |
 | `LeaveQuests` | Abandons multiple quests. | `LeaveQuests = { 38254, 38257 }` |
 | `VehicleExit` | Forces exiting a vehicle. | `VehicleExit = true` |
-| `MountVehicle` | Automatically validates when a mount event is detected. | `MountVehicle = 1` |
+| `MountVehicle` | Automatically validates when a mount event is detected. | `MountVehicle = true` |
 | `NpcDismount` | Waits for a specific NPC to dismount the player. | `NpcDismount = 43733` |
 | `ResetRoute` | Displays a popup to reset the current route. | `ResetRoute = true` |
 | `Emote` | Requires performing an emote on a target. | `Emote = "salute"` |
+| `RouteCompleted` | Marks the route as finished and triggers final actions. Must always be the last step of a route. | `RouteCompleted = true` |
 
 ---
 
@@ -66,10 +66,10 @@
 | `Range` | Distance in yards from `Coord` to consider the location reached. | `Range = 45` |
 | `ZoneStepTrigger` | Automatically validates the step when entering a defined zone radius. | `ZoneStepTrigger = { x = 4098.2, y = -712.4, Range = 25 }` |
 | `Waypoint` | Quest-related waypoint displayed until completion. | `Waypoint = 44543` |
-| `WaypointDB` | Alternative waypoint quests that allow skipping if already completed. | `WaypointDB = { 44543, 44544 }` |
-| `NodeID` | Flight path node ID to use/display. | `NodeID = 1719` |
-| `Name` | Custom name for the flight node if `NodeID` is unknown. | `Name = "Krasus' Landing"` |
-| `Boat` | Changes travel instruction to “Take the boat” instead of “Take flight path”. | `Boat = true` |
+| `WaypointDB` | Alternative waypoint quests that allow skipping if already completed. **Requires the base `Waypoint` field.** | `WaypointDB = { 44543, 44544 }` |
+| `NodeID` | Flight path node ID used only on steps with `UseFlightPath`. | `NodeID = 1719` |
+| `Name` | Optional custom name to override the TaxiNode name. | `Name = "Krasus' Landing"` |
+| `Boat` | Indicates the player should take a boat instead of flying. **Requires a `UseFlightPath` step.** | `Boat = true` |
 | `NoArrow` | Hides the navigation arrow for this step. | `NoArrow = true` |
 | `NoAutoFlightMap` | Prevents automatic flight/gossip selection for this step. | `NoAutoFlightMap = true` |
 | `InstanceQuest` | Marks step as taking place inside an instance. | `InstanceQuest = true` |
@@ -89,17 +89,12 @@
 | `SpellButton` | Creates a spell button for a quest objective (`"QuestID-Objective"` → `spellID`). Like `Button`, it can be used on **Qpart**, **Fillers**, or **DroppableQuest**, or on other steps (`PickUp`, `Done`) using only the quest ID. | `SpellButton = { ["49939-1"] = 294197 }` |
 | `SpellTrigger` | Automatically completes the step when the given spell is cast. | `SpellTrigger = 306719` |
 | `ExtraActionB` | Prompts use of the special action button (bonus bar). | `ExtraActionB = true` |
-| `ExtraLine` | (Legacy) Internal helper for custom guide messages. | `ExtraLine = 13544` |
-| `ExtraLineText*` | Additional text lines (`ExtraLineText`, `ExtraLineText1`, etc.), resolved from locales or remote data. | `ExtraLineText1 = "USE_HEARTHSTONE"` |
 | `TrigText*` | Text fragments used as completion triggers (`TrigText`, `TrigText2`, …). | `TrigText = "Restore the console"` |
 | `Bloodlust` | Adds a reminder to use Heroism/Bloodlust. | `Bloodlust = true` |
 | `InVehicle` | Indicates vehicle status (`1` = enter, `2` = stay). | `InVehicle = 1` |
 | `UseGlider` | Displays available gliders for controlled jumps. | `UseGlider = true` |
-| `Gossip` | (Legacy) Automatically selects the nth gossip option (visual order). | `Gossip = 2` |
-| `GossipOptionIDs` | Explicitly selects one or more gossip entries by ID. | `GossipOptionIDs = { 48518, 48519 }` |
-| `ChromiePick` | Chooses the corresponding Chromie Time campaign (`expansion ID`). | `ChromiePick = 15` |
-| `DenyNPC` | Immediately closes gossip with a specific NPC (error prevention). | `DenyNPC = 209914` |
-| `RaidIcon` | Marks the specified NPC with a raid icon. | `RaidIcon = 241743` |
+| `DenyNPC` | The ID of an NPC whose gossip should be closed automatically (used for anti-error handling). | `DenyNPC = 209914` |
+| `RaidIcon` | The ID of an NPC to mark with a raid icon. | `RaidIcon = 241743` |
 
 ---
 
@@ -134,6 +129,8 @@
 
 | Option | Description | Expected Syntax |
 | --- | --- | --- |
+| `ExtraLine` | Legacy field for displaying a static localized helper line. | `ExtraLine = 13544` |
+| `Gossip` | Legacy field for automatically selecting a gossip option by index. | `Gossip = 2` |
 | `_index` | Internal index auto-generated during route packaging (do not modify manually). | `_index = 128` |
 
 ---
@@ -157,6 +154,15 @@
     _index = 29,
 },
 {
+    QpartPart = { [40567] = { 1 } },
+    TrigText = "2/3",
+    Coord = { x = 5112.3, y = 2781.9 },
+    Range = 0.75,
+    ExtraLineText = "Interact with the second console",
+    Zone = 630,
+    _index = 44,
+},
+{
     Done = { 30796, 30797 },
     Coord = { x = 1224, y = 3584.7 },
     Button = { ["30796"] = 81712 },
@@ -171,5 +177,8 @@
     ExtraLineText = "USE_THE_TONGUE_BA_SHON_TO_SPAWN_NPC",
     Zone = 379,
     _index = 190,
+},
+{
+    RouteCompleted = true,
 }
 ```
