@@ -7,7 +7,7 @@
 2. [Navigation and Targeting](#navigation-and-targeting)
 3. [Automation and Display](#automation-and-display)
 4. [Filters and Conditions](#filters-and-conditions)
-5. [Miscellaneous and Legacy](#miscellaneous-and-legacy)
+5. [Miscellaneous](#miscellaneous)
 6. [Example Step](#example-step)
 
 ---
@@ -130,7 +130,7 @@
 
 ---
 
-## Miscellaneous and Legacy
+## Miscellaneous
 
 | Option | Description | Expected Syntax |
 | --- | --- | --- |
