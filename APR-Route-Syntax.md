@@ -23,7 +23,7 @@
 | `DroppableQuest` | Defines the mob and quest drop behavior. Can be added to any step (same as `Fillers`). When not paired with `DropQuest`, it acts as a passive filler — the addon will display the target mob but will not block progression if the quest isn’t dropped yet. | `DroppableQuest = { Qid = 41234, MobId = 133713, Text = "Fel Marauder" }` |
 | `Qpart` | Quest objectives to complete, mapped by quest ID and objective index. | `Qpart = { [12345] = { 1, 2 } }` |
 | `QpartDB` | Alternative quest IDs for the same `Qpart` block. The step must also contain a base `Qpart`. | `QpartDB = { 12345, 12346 }` |
-| `QpartPart` | Variant of `Qpart` that validates progressively using text triggers (`TrigText`). | `QpartPart = { [12345] = { 1 } }` |
+| `QpartPart` | Variant of `Qpart` that splits a single objective into several sub-parts to guide the player precisely. **`TrigText` is mandatory** and should indicate the current sub-objective (e.g. `"1/3"`, `"2/3"`, `"3/3"`). Commonly used to direct the player to multiple interaction points or elements for the same quest objective. | `QpartPart = { [12345] = { 1 } }, TrigText = "1/3"` |
 | `Fillers` | Optional side objectives (same syntax as `Qpart`). Fillers are quests you can progress during any step but are not required to complete it. When a step later defines a matching `Qpart`, any already completed filler objectives are automatically validated. | `Fillers = { [49529] = { 1 }, [49897] = { 1 } }` |
 | `Done` | Quests to turn in. The step completes once all listed quests are handed in. **If using `DoneDB`, the base `Done` field must also be included.** | `Done = { 12345, 12400 }` |
 | `DoneDB` | Alternative quest IDs counted as the same completion. Requires `Done`. | `DoneDB = { 12345, 54321 }` |
