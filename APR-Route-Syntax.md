@@ -7,7 +7,7 @@
 2. [Navigation and Targeting](#navigation-and-targeting)
 3. [Automation and Display](#automation-and-display)
 4. [Filters and Conditions](#filters-and-conditions)
-5. [Miscellaneous](#miscellaneous)
+5. [Miscellaneous and Legacy](#miscellaneous-and-legacy)
 6. [Example Step](#example-step)
 
 ---
@@ -17,15 +17,16 @@
 | Option | Description | Expected Syntax |
 | --- | --- | --- |
 | `ExitTutorial` | Exile’s Reach specific step that auto-skips if the exit quest is no longer tracked. | `ExitTutorial = 59985` |
-| `PickUp` | List of quest IDs to pick up. The step remains active until all quests are in the log. | `PickUp = { 12345, 67890 }` |
-| `PickUpDB` | Alternative quest IDs (class/faction variants). The step validates if any listed quest is active or completed. | `PickUpDB = { 12345, 54321 }` |
-| `DropQuest` | Quest dropped from mobs. The step points to the target until the quest ID becomes active or completed. | `DropQuest = 48876` |
+| `PickUp` | List of quest IDs to pick up. The step remains active until all quests are in the log. **If using `PickUpDB`, you must also include the base `PickUp` field with at least one of the related quest IDs.** | `PickUp = { 39688 }` |
+| `PickUpDB` | Alternative quest IDs (class/faction variants). The step validates if any listed quest is active or completed. Requires the main `PickUp` field for compatibility. | `PickUpDB = { 39688, 39694, 40255, 40256 }` |
+| `DropQuest` | Quest obtained from a mob drop. **Must always be paired with a corresponding `DroppableQuest` definition.** | `DropQuest = 48876` |
+| `DroppableQuest` | Defines the mob and quest drop behavior. Can be added to any step (same as `Fillers`). When not paired with `DropQuest`, it acts as a passive filler — the addon will display the target mob but will not block progression if the quest isn’t dropped yet. | `DroppableQuest = { Qid = 41234, MobId = 133713, Text = "Fel Marauder" }` |
 | `Qpart` | Quest objectives to complete, mapped by quest ID and objective index. | `Qpart = { [12345] = { 1, 2 } }` |
-| `QpartDB` | Alternative quest IDs for the same `Qpart` block. | `QpartDB = { 12345, 12346 }` |
+| `QpartDB` | Alternative quest IDs for the same `Qpart` block. The step must also contain a base `Qpart`. | `QpartDB = { 12345, 12346 }` |
 | `QpartPart` | Variant of `Qpart` that validates progressively using text triggers (`TrigText`). | `QpartPart = { [12345] = { 1 } }` |
 | `Fillers` | Optional side objectives (same syntax as `Qpart`). Fillers are quests you can progress during any step but are not required to complete it. When a step later defines a matching `Qpart`, any already completed filler objectives are automatically validated. | `Fillers = { [49529] = { 1 }, [49897] = { 1 } }` |
-| `Done` | Quests to turn in. The step completes once all listed quests are handed in. | `Done = { 12345, 12400 }` |
-| `DoneDB` | Alternative quest IDs counted as the same completion. | `DoneDB = { 12345, 54321 }` |
+| `Done` | Quests to turn in. The step completes once all listed quests are handed in. **If using `DoneDB`, the base `Done` field must also be included.** | `Done = { 12345, 12400 }` |
+| `DoneDB` | Alternative quest IDs counted as the same completion. Requires `Done`. | `DoneDB = { 12345, 54321 }` |
 | `Treasure` | Treasure or vignette quest. The step skips once the ID is flagged as completed. | `Treasure = 56789` |
 | `Group` | Marks an optional group quest and shows a popup (`QuestId`, `Number`). | `Group = { QuestId = 51384, Number = 3 }` |
 | `GroupTask` | Associates the step with `WantedQuestList` to store the player’s decision for a group quest. | `GroupTask = 51384` |
@@ -33,7 +34,6 @@
 | `EnterScenario` | Guides the player to the scenario entrance (map ID). | `EnterScenario = 2165` |
 | `DoScenario` | Indicates that the player should complete the scenario; manages arrow and criteria if `Qpart` is present. | `DoScenario = 2165` |
 | `LeaveScenario` | Prompts to exit the scenario if it’s completed but the player is still inside. | `LeaveScenario = 2165` |
-| `DroppableQuest` | Describes a mob that drops a quest-starting item. | `DroppableQuest = { Qid = 41234, MobId = 133713, Text = "Fel Marauder" }` |
 | `SetHS` | Step to set the Hearthstone. | `SetHS = 31732` |
 | `UseHS` | Step to use the Hearthstone. | `UseHS = 31732` |
 | `UseDalaHS` | Dalaran Hearthstone variant. | `UseDalaHS = 44184` |
@@ -85,8 +85,8 @@
 | Option | Description | Expected Syntax |
 | --- | --- | --- |
 | `Buffs` | List of buff spell IDs to recommend. | `Buffs = { { spellId = 311103, tooltipMessage = "FRESHLEAF_BUFF" } }` |
-| `Button` | Associates items to use with quest objectives (`"QuestID-Objective"` → `itemID`). Buttons can be used on **Qpart** or **Fillers**, and also on other step types (`PickUp`, `Done`) by using only the quest ID without an objective index. | `Button = { ["30778-1"] = 81356 }` |
-| `SpellButton` | Creates a spell button for a quest objective (`"QuestID-Objective"` → `spellID`). Like `Button`, it can be used on **Qpart**, **Fillers**, or on other steps (`PickUp`, `Done`) using only the quest ID. | `SpellButton = { ["49939-1"] = 294197 }` |
+| `Button` | Associates items to use with quest objectives (`"QuestID-Objective"` → `itemID`). Buttons can be used on **Qpart**, **Fillers**, or **DroppableQuest**, and also on other step types (`PickUp`, `Done`) by using only the quest ID without an objective index. | `Button = { ["30778-1"] = 81356 }` |
+| `SpellButton` | Creates a spell button for a quest objective (`"QuestID-Objective"` → `spellID`). Like `Button`, it can be used on **Qpart**, **Fillers**, or **DroppableQuest**, or on other steps (`PickUp`, `Done`) using only the quest ID. | `SpellButton = { ["49939-1"] = 294197 }` |
 | `SpellTrigger` | Automatically completes the step when the given spell is cast. | `SpellTrigger = 306719` |
 | `ExtraActionB` | Prompts use of the special action button (bonus bar). | `ExtraActionB = true` |
 | `ExtraLine` | (Legacy) Internal helper for custom guide messages. | `ExtraLine = 13544` |
@@ -130,7 +130,7 @@
 
 ---
 
-## Miscellaneous
+## Miscellaneous and Legacy
 
 | Option | Description | Expected Syntax |
 | --- | --- | --- |
@@ -142,10 +142,17 @@
 
 ```lua
 {
+    PickUp = { 39688 },
+    PickUpDB = { 39688, 39694, 40255, 40256 },
+    Coord = { x = -451.2, y = 4283.7 },
+    _index = 113,
+},
+{
     Qpart = { [30781] = { 1 } },
     Coord = { x = 2205.4, y = 1826 },
     Fillers = { [30778] = { 1 }, [30779] = { 1 }, [30780] = { 1 } },
     Button = { ["30778-1"] = 81356 },
+    DroppableQuest = { Qid = 30779, MobId = 60622, Text = "Thunder Hold Laborer" },
     Zone = 388,
     _index = 29,
 },
@@ -165,3 +172,4 @@
     Zone = 379,
     _index = 190,
 }
+```
