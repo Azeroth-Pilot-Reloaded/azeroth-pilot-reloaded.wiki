@@ -23,7 +23,7 @@
 | `DroppableQuest` | Defines the mob and quest drop behavior. Can be added to any step (same as `Fillers`). When not paired with `DropQuest`, it acts as a passive filler — the addon will display the target mob but will not block progression if the quest isn’t dropped yet. | `DroppableQuest = { Qid = 41234, MobId = 133713, Text = "Fel Marauder" }` |
 | `Qpart` | Quest objectives to complete, mapped by quest ID and objective index. | `Qpart = { [12345] = { 1, 2 } }` |
 | `QpartDB` | Alternative quest IDs for the same `Qpart` block. The step must also contain a base `Qpart`. | `QpartDB = { 12345, 12346 }` |
-| `QpartPart` | Variant of `Qpart` that splits a single objective into several sub-parts to guide the player precisely. **`TrigText` is mandatory** and should indicate the current sub-objective (e.g. `"1/3"`, `"2/3"`, `"3/3"`). Commonly used to direct the player to multiple interaction points or elements for the same quest objective. | `QpartPart = { [12345] = { 1 } }, TrigText = "1/3"` |
+| `QpartPart` | Variant of Qpart that splits a single objective into several sub-parts to guide the player precisely. TrigText is mandatory and should indicate the current sub-objective. It can now handle both fraction format ("1/3") and percentage format ("33%", "66%", "100%"). Commonly used to direct the player to multiple interaction points or elements for the same quest objective. | `QpartPart = { [12345] = { 1 } }, TrigText = "1/3"` |
 | `Fillers` | Optional side objectives (same syntax as `Qpart`). Fillers are quests you can progress during any step but are not required to complete it. When a step later defines a matching `Qpart`, any already completed filler objectives are automatically validated. | `Fillers = { [49529] = { 1 }, [49897] = { 1 } }` |
 | `Done` | Quests to turn in. The step completes once all listed quests are handed in. **If using `DoneDB`, the base `Done` field must also be included.** | `Done = { 12345, 12400 }` |
 | `DoneDB` | Alternative quest IDs counted as the same completion. Requires `Done`. | `DoneDB = { 12345, 54321 }` |
@@ -43,7 +43,7 @@
 | `UseFlightPath` | Step for using a flight master. Validates once the flight is complete. | `UseFlightPath = 39580` |
 | `GetFP` | Learn a flight path node. | `GetFP = 2395` |
 | `LearnProfession` | Checks if a specific profession spell is learned. | `LearnProfession = 2259` |
-| `LootItem` | Checks for a quest item in inventory and displays its name until obtained. | `LootItem = 13262` |
+| `LootItems` | Checks for a quest item in inventory and displays its name until obtained. | `LootItems = { { itemID = 237899, quantity = 10 } }` |
 | `WarMode` | Instructs to enable War Mode through the related quest. | `WarMode = 60361` |
 | `Grind` | Requires reaching a specific player level before proceeding. | `Grind = 60` |
 | `LeaveQuest` | Abandons a single quest from the quest log. | `LeaveQuest = 38254` |
@@ -64,11 +64,15 @@
 | Option | Description | Expected Syntax |
 | --- | --- | --- |
 | `Coord` | World coordinates used by the arrow (`x`, `y` in WoW units). | `Coord = { x = 4298.4, y = -864.1 }` |
+| `Coords` | Allows multiple coordinates for a single step. Mandatory when using Zones. Each entry must define the related Zone and the x/y position to be used when the player is inside that zone. The arrow dynamically selects the correct coordinate based on the current zone.. | ```Coords = { { Zone = 84, x = 797.7, y = -8624.9 }, { Zone = 85, x = -4436, y = 1590.3 }, { Zone = 2248, x = -2462.1, y = 2813.4 }}``` |
 | `Zone` | Expected map ID for validation. | `Zone = 627` |
+| `Zones` | Allows multiple valid zones for a single step. The step is considered valid if the player is in any of the listed map IDs. Typically used with Coords. | `Zones = { 84, 85 }` |
 | `Range` | Distance in yards from `Coord` to consider the location reached. | `Range = 45` |
 | `ZoneStepTrigger` | Automatically validates the step when entering a defined zone radius. | `ZoneStepTrigger = { x = 4098.2, y = -712.4, Range = 25 }` |
 | `Waypoint` | Quest-related waypoint displayed until completion. | `Waypoint = 44543` |
 | `WaypointDB` | Alternative waypoint quests that allow skipping if already completed. **Requires the base `Waypoint` field.** | `WaypointDB = { 44543, 44544 }` |
+| `NonSkippableWaypoint` | Prevents the step from being skipped manually. | `NonSkippableWaypoint = true` |
+| `TakePortal` | Step requiring the player to take a portal. The step validates once the player reaches the target zone after using the portal. Can be used to guide portal transitions between cities/continents. | `TakePortal = { QuestID = 81888, ZoneId = 85 }` |
 | `NodeID` | Flight path node ID used only on steps with `UseFlightPath`. | `NodeID = 1719` |
 | `Name` | Optional custom name to override the TaxiNode name. | `Name = "Krasus' Landing"` |
 | `Boat` | Indicates the player should take a boat instead of flying. **Requires a `UseFlightPath` step.** | `Boat = true` |
@@ -79,6 +83,7 @@
 | `ETA` | Estimated AFK timer duration (seconds). | `ETA = 75` |
 | `GossipETA` | Starts an AFK timer after gossip confirmation. | `GossipETA = 45` |
 | `SpecialETAHide` | Hides AFK timer even if `ETA` is set. | `SpecialETAHide = true` |
+
 
 ---
 
