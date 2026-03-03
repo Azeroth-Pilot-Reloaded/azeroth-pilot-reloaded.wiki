@@ -30,10 +30,13 @@
 | `Treasure` | Treasure or vignette quest. The step skips once the ID is flagged as completed. | `Treasure = 56789` |
 | `Group` | Marks an optional group quest and shows a popup (`QuestId`, `Number`). | `Group = { QuestId = 51384, Number = 3 }` |
 | `GroupTask` | Associates the step with `WantedQuestList` to store the player’s decision for a group quest. | `GroupTask = 51384` |
-| `Scenario` | Fine tracking of a scenario criterion (`scenarioID`, `stepID`, etc.). | `Scenario = { scenarioID = 2319, stepID = 4, criteriaID = 162345, criteriaIndex = 1 }` |
-| `EnterScenario` | Guides the player to the scenario entrance (map ID). | `EnterScenario = 2165` |
-| `DoScenario` | Indicates that the player should complete the scenario; manages arrow and criteria if `Qpart` is present. | `DoScenario = 2165` |
-| `LeaveScenario` | Prompts to exit the scenario if it’s completed but the player is still inside. | `LeaveScenario = 2165` |
+| `Achievement` | Fine tracking of an achievement criterion. The step validates once the specified criteria is completed. | `Achievement = { achievementID = 61576, criteriaIndex = 1 }` |
+| `Scenario` | Fine tracking of a scenario criterion (`scenarioID`, `stepID`, etc.). Can also be tied to a quest ID for progression consistency. | `Scenario = { criteriaID = 106007, criteriaIndex = 1, scenarioID = 3101, stepID = 15911, questID = 86820 }` |
+| `EnterScenario` | Guides the player to the scenario entrance (map ID). Usually tied to a quest. | `EnterScenario = { questID = 86636, mapID = 2502 }` |
+| `DoScenario` | Indicates that the player should complete the scenario. Usually tied to a quest + map. | `DoScenario = { questID = 86912, mapID = 2505 }` |
+| `LeaveScenario` | Prompts to exit the scenario if it’s completed but the player is still inside. Usually tied to a quest + map. | `LeaveScenario = { questID = 86912, mapID = 2505 }` |
+| `EnterInstance` | Guides the player to enter an instance (map ID). Typically used when the step must be executed inside the instance. | `EnterInstance = { questID = 12345, mapID = 2505 }` |
+| `LeaveInstance` | Prompts the player to leave an instance (map ID) when objectives are done but the player is still inside. | `LeaveInstance = { questID = 12345, mapID = 2505 }` |
 | `SetHS` | Step to set the Hearthstone. | `SetHS = 31732` |
 | `UseHS` | Step to use the Hearthstone. | `UseHS = 31732` |
 | `UseDalaHS` | Dalaran Hearthstone variant. | `UseDalaHS = 44184` |
@@ -43,14 +46,14 @@
 | `UseFlightPath` | Step for using a flight master. Validates once the flight is complete. | `UseFlightPath = 39580` |
 | `GetFP` | Learn a flight path node. | `GetFP = 2395` |
 | `LearnProfession` | Checks if a specific profession spell is learned. | `LearnProfession = 2259` |
-| `LootItems` | Checks for a quest item in inventory and displays its name until obtained. | `LootItems = { { itemID = 237899, quantity = 10 } }` |
+| `LootItems` | Checks for quest items in inventory and displays their name until obtained. Each entry can be tied to a quest ID to keep the step progression consistent. | `LootItems = { { questID = 86644, itemID = 244143, quantity = 1 } }` |
 | `WarMode` | Instructs to enable War Mode through the related quest. | `WarMode = 60361` |
 | `Grind` | Requires reaching a specific player level before proceeding. | `Grind = 60` |
 | `LeaveQuest` | Abandons a single quest from the quest log. | `LeaveQuest = 38254` |
 | `LeaveQuests` | Abandons multiple quests. | `LeaveQuests = { 38254, 38257 }` |
 | `VehicleExit` | Forces exiting a vehicle. | `VehicleExit = true` |
 | `MountVehicle` | Automatically validates when a mount event is detected. | `MountVehicle = true` |
-| `NpcDismount` | Automatically dismount to talk to the npc | `NpcDismount = 43733` |
+| `NpcDismount` | Automatically dismount to talk to the npc. | `NpcDismount = 43733` |
 | `ResetRoute` | Displays a popup to reset the current route. | `ResetRoute = true` |
 | `Emote` | Requires performing an emote on a target. | `Emote = "salute"` |
 | `ChromiePick` | Selects a specific timeline from Chromie using its ID. | `ChromiePick = 8` |
@@ -64,7 +67,7 @@
 | Option | Description | Expected Syntax |
 | --- | --- | --- |
 | `Coord` | World coordinates used by the arrow (`x`, `y` in WoW units). | `Coord = { x = 4298.4, y = -864.1 }` |
-| `Coords` | Allows multiple coordinates for a single step. Mandatory when using Zones. Each entry must define the related Zone and the x/y position to be used when the player is inside that zone. The arrow dynamically selects the correct coordinate based on the current zone.. | ```Coords = { { Zone = 84, x = 797.7, y = -8624.9 }, { Zone = 85, x = -4436, y = 1590.3 }, { Zone = 2248, x = -2462.1, y = 2813.4 }}``` |
+| `Coords` | Allows multiple coordinates for a single step. Mandatory when using Zones. Each entry must define the related Zone and the x/y position to be used when the player is inside that zone. The arrow dynamically selects the correct coordinate based on the current zone. | ```Coords = { { Zone = 84, x = 797.7, y = -8624.9 }, { Zone = 85, x = -4436, y = 1590.3 }, { Zone = 2248, x = -2462.1, y = 2813.4 }}``` |
 | `Zone` | Expected map ID for validation. | `Zone = 627` |
 | `Zones` | Allows multiple valid zones for a single step. The step is considered valid if the player is in any of the listed map IDs. Typically used with Coords. | `Zones = { 84, 85 }` |
 | `Range` | Distance in yards from `Coord` to consider the location reached. | `Range = 45` |
@@ -83,7 +86,6 @@
 | `ETA` | Estimated AFK timer duration (seconds). | `ETA = 75` |
 | `GossipETA` | Starts an AFK timer after gossip confirmation. | `GossipETA = 45` |
 | `SpecialETAHide` | Hides AFK timer even if `ETA` is set. | `SpecialETAHide = true` |
-
 
 ---
 
@@ -131,6 +133,7 @@
 | `QuestLineSkip` | Prevents group popup if a questline is intentionally skipped. | `QuestLineSkip = 51226` |
 | `PickedLoa` | Specifies the chosen Loa in Zandalar (`1` = Bwonsamdi, `2` = Rezan). | `PickedLoa = 1` |
 | `IsCampaignQuest` | Marks the step as part of a campaign. | `IsCampaignQuest = true` |
+| `skipForLvl` | Skips the step if your level is **greater than or equal** to the given value. (Often written as “skip if lvl 90+”.) | `skipForLvl = 90` |
 
 ---
 
@@ -190,3 +193,4 @@
 {
     RouteCompleted = true,
 }
+```
