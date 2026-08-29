@@ -56,7 +56,7 @@ Notes:
 | `Treasure` | Treasure or vignette step. The addon tracks the treasure's anchor quest, with optional item details for the tooltip. | `Treasure = { questID = 89105, itemID = 238553 }` |
 | `Group` | Marks an optional group quest and shows a popup (`questID`, `Number`). | `Group = { questID = 51384, Number = 3 }` |
 | `GroupTask` | Associates the step with `WantedQuestList` to store the player's decision for a group quest. | `GroupTask = 51384` |
-| `Achievement` | Tracks a specific achievement criterion. | `Achievement = { achievementID = 61576, criteriaIndex = 1 }` |
+| `Achievement` | Tracks a whole achievement or one of its criteria. Prefer the stable `criteriaID`; `criteriaIndex` remains available for legacy data. | `Achievement = { achievementID = 61960, criteriaID = 111471 }` |
 | `Scenario` | Fine-grained scenario objective tracking (`scenarioID`, `stepID`, `criteriaID`, etc.), optionally tied to a quest ID. | `Scenario = { criteriaID = 106007, criteriaIndex = 1, scenarioID = 3101, stepID = 15911, questID = 86820 }` |
 | `EnterScenario` | Guides the player to a scenario entrance. | `EnterScenario = { questID = 86636, mapID = 2502 }` |
 | `DoScenario` | Indicates that the player should complete the scenario. | `DoScenario = { questID = 86912, mapID = 2505 }` |
@@ -75,6 +75,7 @@ Notes:
 | `LootItems` | Tracks required quest items in bags. Each entry can be bound to a quest ID. | `LootItems = { { questID = 86644, itemID = 244143, quantity = 1 } }` |
 | `WarMode` | Instructs to enable War Mode through the related quest. | `WarMode = 60361` |
 | `Grind` | Requires reaching a specific player level before proceeding. | `Grind = 60` |
+| `Reputation` | Requires reaching the requested standing or higher with a specific faction before proceeding. | `Reputation = { factionID = 2590, level = APR.REPUTATION_STANDING.Honored }` |
 | `LeaveQuest` | Abandons a single quest from the quest log. | `LeaveQuest = 38254` |
 | `LeaveQuests` | Abandons multiple quests from the quest log. | `LeaveQuests = { 38254, 38257 }` |
 | `VehicleExit` | Forces exiting a vehicle. | `VehicleExit = true` |
@@ -86,6 +87,69 @@ Notes:
 | `BuyMerchant` | Prompts the player to buy one or more items from a merchant. Can be used as a main or secondary action. | `BuyMerchant = { { itemID = 193890, quantity = 1, questID = 66680 } }` |
 | `Note` | Informational step. Accepts a single string or an array of strings. Intended as a standalone note-only step; seen notes are remembered and can auto-skip on later resets / revisits. | `Note = { "Open the map", "Follow the bridge north" }` |
 | `RouteCompleted` | Marks the route as finished and triggers route completion flow. Must stay as the last step. | `RouteCompleted = true` |
+
+### Achievement Examples
+
+Use `criteriaID` whenever it is available. It identifies the criterion directly and remains valid if Blizzard changes
+the order of an achievement's criteria.
+
+```lua
+-- Preferred: track one criterion by its stable ID.
+{
+    Achievement = {
+        achievementID = 61960,
+        criteriaID = 111471,
+    },
+}
+
+-- Legacy fallback: track one criterion by its position in the achievement.
+{
+    Achievement = {
+        achievementID = 61576,
+        criteriaIndex = 1,
+    },
+}
+
+-- Track completion of the whole achievement.
+{
+    Achievement = {
+        achievementID = 61576,
+    },
+}
+```
+
+When both `criteriaID` and `criteriaIndex` are provided, APR uses `criteriaID`. The criterion label is displayed in the
+current-step panel, and the step advances automatically when the criterion or achievement is completed.
+
+### Reputation Examples
+
+Reputation requirements use a faction ID and a standard reputation standing. The requirement is satisfied when the
+player reaches that standing or any higher standing.
+
+```lua
+-- Block the route here until Honored is reached.
+{
+    Reputation = {
+        factionID = 2590,
+        level = APR.REPUTATION_STANDING.Honored,
+    },
+}
+```
+
+Available constants are:
+
+| Constant | Standing ID |
+| --- | ---: |
+| `APR.REPUTATION_STANDING.Hated` | `1` |
+| `APR.REPUTATION_STANDING.Hostile` | `2` |
+| `APR.REPUTATION_STANDING.Unfriendly` | `3` |
+| `APR.REPUTATION_STANDING.Neutral` | `4` |
+| `APR.REPUTATION_STANDING.Friendly` | `5` |
+| `APR.REPUTATION_STANDING.Honored` | `6` |
+| `APR.REPUTATION_STANDING.Revered` | `7` |
+| `APR.REPUTATION_STANDING.Exalted` | `8` |
+
+Raw standing IDs from `1` through `8` are also accepted as `level`, but the named constants are preferred.
 
 ---
 
@@ -163,6 +227,8 @@ These keys can be used directly on steps, inside route-level `conditions`, or in
 | `HasAura` | Requires a specific buff or aura. | `HasAura = 178207` |
 | `DontHaveAura` | Requires the aura to be absent. | `DontHaveAura = 32182` |
 | `HasSpell` | Requires the player to know a specific spell. | `HasSpell = 34090` |
+| `ReputationLevel` | Shows the step only after the requested standing or a higher one has been reached. | `ReputationLevel = { factionID = 2590, level = APR.REPUTATION_STANDING.Friendly }` |
+| `SkipForReputation` | Hides and skips the step once the requested standing or a higher one has been reached. | `SkipForReputation = { factionID = 2590, level = APR.REPUTATION_STANDING.Honored }` |
 | `IsQuestCompleted` | Requires a single quest to be completed. | `IsQuestCompleted = 35049` |
 | `IsQuestUncompleted` | Requires a single quest to be incomplete. | `IsQuestUncompleted = 35049` |
 | `IsOneOfQuestsCompleted` | Requires at least one quest in the list to be completed. | `IsOneOfQuestsCompleted = { 31588, 31589 }` |
@@ -176,6 +242,29 @@ These keys can be used directly on steps, inside route-level `conditions`, or in
 | `QuestLineSkip` | Prevents the optional group popup if a questline is intentionally skipped. | `QuestLineSkip = 51226` |
 | `PickedLoa` | Specifies the chosen Loa in Zandalar (`1` = Bwonsamdi, `2` = Rezan). | `PickedLoa = 1` |
 | `IsCampaignQuest` | Marks the step as part of a campaign. | `IsCampaignQuest = true` |
+
+`ReputationLevel` and `SkipForReputation` are step filters and can also be used inside
+`parallelSteps[].conditions`. They are not evaluated as route-selection conditions.
+
+```lua
+-- Visible only once Friendly has been reached.
+{
+    PickUp = { 12345 },
+    ReputationLevel = {
+        factionID = 2590,
+        level = APR.REPUTATION_STANDING.Friendly,
+    },
+}
+
+-- Visible only while the player is below Honored.
+{
+    PickUp = { 12346 },
+    SkipForReputation = {
+        factionID = 2590,
+        level = APR.REPUTATION_STANDING.Honored,
+    },
+}
+```
 
 ---
 
