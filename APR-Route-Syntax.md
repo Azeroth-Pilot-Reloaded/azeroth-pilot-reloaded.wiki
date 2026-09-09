@@ -12,6 +12,9 @@
 6. [Miscellaneous and Legacy](#miscellaneous-and-legacy)
 7. [Example Route](#example-route)
 8. [Example Step](#example-step)
+9. [Configurable Level Profiles](#configurable-level-profiles)
+10. [Midnight Delver's Call Profile](#midnight-delvers-call-profile)
+11. [XP Consumables and Optional Reminders](#xp-consumables-and-optional-reminders)
 
 ---
 
@@ -25,9 +28,10 @@
 | `mapID` | Main map ID for the route. Used as route metadata and zone fallback. | `mapID = 2393` |
 | `prefab` | Optional prefab defaults keyed by prefab type. | `prefab = { [APR.PREFAB_TYPES.Speedrun] = 20 }` |
 | `conditions` | Route visibility / availability rules. Uses the same condition keys documented in [Filters and Conditions](#filters-and-conditions). | `conditions = { Level = 80, Faction = "Alliance" }` |
-| `requiredRoute` | Route key or list of route keys that must be completed first. When the route is added to the custom path, unmet required routes are auto-added before it. | `requiredRoute = { "2432-Midnight-Intro" }` |
+| `requiredRoute` | Route key or list of route keys that must be completed first. When the route is added to the custom path, unfinished required routes whose hard conditions apply are auto-added before it. A requirement hidden by faction, class, event, achievement or quest conditions is treated as not applicable; temporary level, specialization and zone conditions never waive it. | `requiredRoute = { "2432-Midnight-Intro" }` |
 | `nextRoute` | Suggested follow-up route keys after completion. | `nextRoute = { "2395-The-War-of-Light-and-Shadow" }` |
 | `parallelSteps` | List of conditional step groups injected into the active route when their conditions become true. Each group contains `conditions` and `steps`. | `parallelSteps = { { conditions = { BeLvl = 88 }, steps = { ... } } }` |
+| `XPConsumables` | Named level profile whose missing consumable buffs should be suggested alongside the current step. Also supported on individual steps; `false` disables the inherited reminder. | `XPConsumables = "MidnightDelves"` |
 | `steps` | Main ordered list of route steps. | `steps = { { PickUp = { 86733 } }, ... }` |
 
 Notes:
@@ -35,6 +39,10 @@ Notes:
 - `parallelSteps` groups are inserted at the player's current progression point when activated.
 - If the player is currently inside a block of `InstanceQuest` steps, parallel groups are inserted after that block.
 - `parallelSteps[].conditions` use the same keys as normal route / step conditions.
+- Use `MinLevel` for rewards that remain available above a threshold; `BeLvl = 88` only matches level 88.
+- Use `IsQuestReadyForTurnIn` to avoid activating a hand-in for an absent or unfinished quest. Account completion does not make a character's quest ready.
+- APR defers automatic hand-ins listed in pending parallel groups until their group conditions are met. Manual turn-ins and the modifier-key override remain available. Once inserted, a group keeps its position even if its activation conditions later change.
+- Add `Zones` to a group's conditions when it should wait for the player's next visit to the reward zone. Use a separate group for each independently available reward; grouping unrelated `Done` quests can otherwise block on an absent quest.
 
 ---
 
@@ -73,9 +81,9 @@ Notes:
 | `GetFP` | Learn a flight path node. | `GetFP = 2395` |
 | `LearnProfession` | Checks if a specific profession spell is learned. | `LearnProfession = 2259` |
 | `LootItems` | Tracks required quest items in bags. Each entry can be bound to a quest ID. | `LootItems = { { questID = 86644, itemID = 244143, quantity = 1 } }` |
-| `WarMode` | Instructs to enable War Mode through the related quest. | `WarMode = 60361` |
+| `WarMode` | Instructs the player to enable War Mode manually in Blizzard's UI. The quest ID is a label, not a completion condition. Completes when `C_PvP.IsWarModeDesired()` is true. APR never calls the protected activation functions. XP bonuses still require `IsWarModeActive()`. | `WarMode = 60361` |
 | `Grind` | Requires reaching a specific player level before proceeding. | `Grind = 60` |
-| `Reputation` | Requires reaching the requested standing or higher with a specific faction before proceeding. | `Reputation = { factionID = 2590, level = APR.REPUTATION_STANDING.Honored }` |
+| `Reputation` | Requires reaching a standard standing, renown level, or friendship rank with a faction before proceeding. | `Reputation = { factionID = 2590, type = APR.REPUTATION_TYPE.Renown, level = 10 }` |
 | `LeaveQuest` | Abandons a single quest from the quest log. | `LeaveQuest = 38254` |
 | `LeaveQuests` | Abandons multiple quests from the quest log. | `LeaveQuests = { 38254, 38257 }` |
 | `VehicleExit` | Forces exiting a vehicle. | `VehicleExit = true` |
@@ -123,20 +131,52 @@ current-step panel, and the step advances automatically when the criterion or ac
 
 ### Reputation Examples
 
-Reputation requirements use a faction ID and a standard reputation standing. The requirement is satisfied when the
-player reaches that standing or any higher standing.
+Reputation requirements use a faction ID, a target `level`, and optionally a reputation `type`. The requirement is
+satisfied when the player reaches that level or any higher level. APR supports standard standings, major-faction
+renown levels, and friendship/NPC ranks.
 
 ```lua
--- Block the route here until Honored is reached.
+-- Standard reputation: block until Honored with Stormwind.
+{
+    Reputation = {
+        factionID = 72,
+        type = APR.REPUTATION_TYPE.Standard,
+        level = APR.REPUTATION_STANDING.Honored,
+    },
+}
+
+-- Major faction: block until Renown 10 with the Council of Dornogal.
 {
     Reputation = {
         factionID = 2590,
-        level = APR.REPUTATION_STANDING.Honored,
+        type = APR.REPUTATION_TYPE.Renown,
+        level = 10,
+    },
+}
+
+-- Friendship/NPC reputation: block until rank 5 with Captain Tokka.
+{
+    Reputation = {
+        factionID = 2773,
+        type = APR.REPUTATION_TYPE.Friendship,
+        level = 5,
     },
 }
 ```
 
-Available constants are:
+Available reputation types are:
+
+| Constant | Meaning of `level` |
+| --- | --- |
+| `APR.REPUTATION_TYPE.Standard` | Standard standing ID from `1` through `8`. |
+| `APR.REPUTATION_TYPE.Renown` | Renown level shown on the major faction track. |
+| `APR.REPUTATION_TYPE.Friendship` | Friendship rank number shown for the NPC faction. |
+
+The `type` field can be omitted. APR then detects renown first, friendship/NPC reputation second, and standard
+reputation last. Specifying it is recommended in route files because it makes the intended meaning of `level`
+unambiguous.
+
+For standard reputations, the available standing constants are:
 
 | Constant | Standing ID |
 | --- | ---: |
@@ -149,7 +189,8 @@ Available constants are:
 | `APR.REPUTATION_STANDING.Revered` | `7` |
 | `APR.REPUTATION_STANDING.Exalted` | `8` |
 
-Raw standing IDs from `1` through `8` are also accepted as `level`, but the named constants are preferred.
+Raw standing IDs from `1` through `8` are also accepted for standard reputations, but the named constants are
+preferred. Renown levels and friendship ranks use their numeric value directly.
 
 ---
 
@@ -173,7 +214,7 @@ Raw standing IDs from `1` through `8` are also accepted as `level`, but the name
 | `Boat` | Indicates the player should take a boat instead of flying. Requires `UseFlightPath`. | `Boat = true` |
 | `NoArrow` | Hides the navigation arrow for this step. | `NoArrow = true` |
 | `NoAutoFlightMap` | Prevents automatic flight / gossip selection for this step. | `NoAutoFlightMap = true` |
-| `InstanceQuest` | Marks the step as taking place inside an instance. | `InstanceQuest = true` |
+| `InstanceQuest` | Marks the step as taking place inside an instance. Automatic Delve suggestions wait while the current step has this flag. Once eligible, accepting a suggestion preserves parent-route steps before a matching `DoScenario` at the current step or within the next five steps, then replaces that scenario step with the guide. Without a nearby match, the guide starts before the current step. | `InstanceQuest = true` |
 | `IsAdventureMap` | Allows auto-accepting quests from the Adventure Map. | `IsAdventureMap = true` |
 | `ETA` | Estimated AFK timer duration in seconds. | `ETA = 75` |
 | `GossipETA` | Starts an AFK timer after gossip confirmation. | `GossipETA = 45` |
@@ -205,11 +246,19 @@ Raw standing IDs from `1` through `8` are also accepted as `level`, but the name
 
 ## Filters and Conditions
 
-These keys can be used directly on steps, inside route-level `conditions`, or inside `parallelSteps[].conditions`.
+These filters are evaluated directly on steps and inside `parallelSteps[].conditions`.
+Route-level `conditions` support a narrower subset: `InterfaceVersion`, `DontHaveSpell`,
+`IsQuestReadyForTurnIn`, achievement, faction, race, class, event, allied-race, and
+single-quest completion checks, plus numeric `Level`, `MinLevel`, `MaxLevel`, `BeLvl`,
+`ClassSpec`, and `Zones`. Route-level race/class checks expect a single value.
+Other keys in this table, including `AnyOf`, quest-log presence, reputation, and
+zone include/exclude filters, are step/parallel-group filters only.
 
 | Option | Description | Expected Syntax |
 | --- | --- | --- |
 | `Faction` | Restricts to a faction (`"Alliance"` or `"Horde"`). | `Faction = "Horde"` |
+| `OnlyInZones` | Shows and executes the step only in one of these current player map IDs; otherwise skips it. Does not set navigation coordinates. | `OnlyInZones = { 2541 }` |
+| `SkipInZones` | Hides and skips the step in any of these current player map IDs. Does not set navigation coordinates. | `SkipInZones = { 2393 }` |
 | `Race` | Restricts to one or more races. | `Race = { "Orc", "Troll" }` |
 | `Gender` | Restricts to a gender (`1` neutral, `2` male, `3` female). | `Gender = 3` |
 | `Class` | Restricts to one or more classes. | `Class = { "HUNTER", "ROGUE" }` |
@@ -217,6 +266,7 @@ These keys can be used directly on steps, inside route-level `conditions`, or in
 | `ClassSpec` | Restricts to a specialization ID. For routes, failing this condition makes the route disabled rather than hidden. | `ClassSpec = APR.Specs["Mage - Frost"]` |
 | `Level` | Minimum player level required. | `Level = 80` |
 | `MinLevel` | Explicit minimum level. | `MinLevel = 10` |
+| Named level profile | Dynamic threshold supported by step-level `Level`, `MinLevel`, `MaxLevel`, `SkipForLvl`, and `Grind`. `"MidnightDelves"` is the built-in profile; see the policy below. | `MinLevel = "MidnightDelves"` |
 | `MaxLevel` | Maximum level allowed. | `MaxLevel = 69` |
 | `BeLvl` | Exact effective level check. The player must be at least this level, but below the next whole level. | `BeLvl = 88` |
 | `SkipForLvl` | Skips the step once the player's effective level is greater than or equal to the given value. | `SkipForLvl = 89.18` |
@@ -227,8 +277,13 @@ These keys can be used directly on steps, inside route-level `conditions`, or in
 | `HasAura` | Requires a specific buff or aura. | `HasAura = 178207` |
 | `DontHaveAura` | Requires the aura to be absent. | `DontHaveAura = 32182` |
 | `HasSpell` | Requires the player to know a specific spell. | `HasSpell = 34090` |
-| `ReputationLevel` | Shows the step only after the requested standing or a higher one has been reached. | `ReputationLevel = { factionID = 2590, level = APR.REPUTATION_STANDING.Friendly }` |
-| `SkipForReputation` | Hides and skips the step once the requested standing or a higher one has been reached. | `SkipForReputation = { factionID = 2590, level = APR.REPUTATION_STANDING.Honored }` |
+| `DontHaveSpell` | Requires a spell to be unknown. With a list, **none** of the listed spells may be known. Uses the same spellbook wrapper as `HasSpell`. | `DontHaveSpell = { 264211, 264434 }` |
+| `IsQuestReadyForTurnIn` | Requires a quest to be in this character's log, with its objectives complete, and not already turned in. | `IsQuestReadyForTurnIn = 93384` |
+| `IsQuestOnQuest` | Requires the quest in this character's current log; account completion is not sufficient. | `IsQuestOnQuest = 86737` |
+| `IsQuestNotOnQuest` | Requires the quest to be absent from this character's current log. Combine with `IsQuestUncompleted` to exclude completed quests too. | `IsQuestNotOnQuest = 86737` |
+| `AnyOf` | Requires at least one alternative condition table to match, in addition to all other conditions on the step/group. An empty list never matches. | `AnyOf = { { IsQuestOnQuest = 86733 }, { IsQuestCompleted = 86852, IsQuestUncompleted = 86733 } }` |
+| `ReputationLevel` | Shows the step only after the requested standing, renown level, or friendship rank has been reached. | `ReputationLevel = { factionID = 2590, type = APR.REPUTATION_TYPE.Renown, level = 10 }` |
+| `SkipForReputation` | Hides and skips the step once the requested standing, renown level, or friendship rank has been reached. | `SkipForReputation = { factionID = 2773, type = APR.REPUTATION_TYPE.Friendship, level = 5 }` |
 | `IsQuestCompleted` | Requires a single quest to be completed. | `IsQuestCompleted = 35049` |
 | `IsQuestUncompleted` | Requires a single quest to be incomplete. | `IsQuestUncompleted = 35049` |
 | `IsOneOfQuestsCompleted` | Requires at least one quest in the list to be completed. | `IsOneOfQuestsCompleted = { 31588, 31589 }` |
@@ -247,21 +302,23 @@ These keys can be used directly on steps, inside route-level `conditions`, or in
 `parallelSteps[].conditions`. They are not evaluated as route-selection conditions.
 
 ```lua
--- Visible only once Friendly has been reached.
+-- Visible only once Renown 10 with the Council of Dornogal has been reached.
 {
     PickUp = { 12345 },
     ReputationLevel = {
         factionID = 2590,
-        level = APR.REPUTATION_STANDING.Friendly,
+        type = APR.REPUTATION_TYPE.Renown,
+        level = 10,
     },
 }
 
--- Visible only while the player is below Honored.
+-- Visible only while the player is below friendship rank 5 with Captain Tokka.
 {
     PickUp = { 12346 },
     SkipForReputation = {
-        factionID = 2590,
-        level = APR.REPUTATION_STANDING.Honored,
+        factionID = 2773,
+        type = APR.REPUTATION_TYPE.Friendship,
+        level = 5,
     },
 }
 ```
@@ -269,6 +326,30 @@ These keys can be used directly on steps, inside route-level `conditions`, or in
 ---
 
 ## Miscellaneous and Legacy
+
+### Source map coordinates
+
+Prefer recorded APR world coordinates when an equivalent step exists. For a new point available only as map percentages, the existing world-coordinate converter exposes:
+
+```lua
+{
+    Done = { 93385 },
+    Coord = APR.worldCoordinateConverter:ConvertMapCoordinate(2393, 52.54, 78.88),
+    Zone = 2393,
+}
+```
+
+`ConvertMapCoordinate(mapID, mapX, mapY)` accepts percentages from 0 to 100 and uses
+`C_Map.GetWorldPosFromMapPos` in the client. It returns an APR world-coordinate table,
+including APR's swapped world axes and one-decimal rounding. It returns `nil` when
+the input or projection is unavailable; never substitute unconverted percentages.
+These calls require the game map API and must be checked in game before recording
+their results as static coordinates. They do not reproject existing APR coordinates.
+
+For a profession reminder, list all eleven primary-profession spell IDs in
+`DontHaveSpell`. Do not include cooking, fishing or archaeology, which are secondary
+professions. Optional `LearnProfession` steps can continue using `HasSpell` with the
+corresponding base-profession spell.
 
 | Option | Description | Expected Syntax |
 | --- | --- | --- |
@@ -347,3 +428,140 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun"] = {
     _index = 103,
 }
 ```
+
+
+## Configurable Level Profiles
+
+Manage all named targets in `APR-Core/config/LevelProfiles.lua`:
+
+- `APR.LevelBonusSources` defines reusable aura IDs and bonus percentages. Any aura
+  in `auras` activates the source once. For `achievementBonuses`, only the highest
+  completed tier counts, and the source still requires an active aura.
+  Optional `minLevel` is inclusive; `maxLevelExclusive` excludes its boundary.
+  `Below80Mentorship` uses achievements 19470, 19460, 19475, 19476, 19477
+  for 5/10/15/20/25% below level 80. `MidnightMentorship` uses 42328 through
+  42332 from level 80 up to, but excluding, 90. Both require aura 430191.
+  A profile may list both sources: their non-overlapping ranges prevent stacking.
+  Cached targets are recalculated when the player's level changes.
+  A source may alternatively define `isActive = function() ... end`. Its predicate
+  OR any listed aura activates the source once. `WarMode` uses
+  `C_PvP.IsWarModeActive()` with a configurable 15% bonus.
+  `auraBonuses` maps spell IDs to percentages or tables of application count ->
+  percentage. The highest bonus among active variants counts once. Stack tables
+  select the highest matched tier; missing/zero/restricted counts use one application.
+- `APR.LevelRequirementProfiles` defines each profile's `bonuses` and `levels`.
+  `levels[0]` is required and is the fallback without bonuses. The engine selects
+  the greatest bonus breakpoint less than or equal to the active total. There is
+  no interpolation; a 12% total uses the 10% row if the next breakpoint is 20%.
+
+For example, add another entry to `APR.LevelRequirementProfiles`:
+
+```lua
+OtherRoute = {
+    bonuses = { "WindsOfMysteriousFortune" },
+    levels = {
+        [0] = 88,
+        [20] = 87.25,
+    },
+},
+```
+
+Then use `MinLevel = "OtherRoute"`, `SkipForLvl = "OtherRoute"`, or
+`Grind = "OtherRoute"` in steps or parallel conditions as appropriate.
+The shared step evaluator also supports profiles in `Level` and `MaxLevel`;
+route-selection level conditions remain numeric.
+Numeric requirements remain supported. Unknown profile/source names raise an
+error so typos cannot silently remove a level restriction. Reload after editing
+the configuration. Cached profiles refresh on aura/achievement/world events,
+with at most one guide update when several profiles change together.
+
+## Midnight Delver's Call Profile
+
+Use `MinLevel = "MidnightDelves"` in a parallel group's conditions,
+`SkipForLvl = "MidnightDelves"` on questing steps that should stop at that threshold,
+and `Grind = "MidnightDelves"` for the final wait before the hand-in circuit.
+All three use the player's fractional level, so 87.5 means level 87 with 50% XP.
+Keep actual reward steps and the final fallback quests capped at level 90.
+
+This empirical policy uses two anchors: 5% mentorship + 15% War Mode -> 88,
+and 25% mentorship + 15% War Mode -> 87. The linear estimate is
+`target = 89 - totalBonus / 20`: every extra five percentage points lowers the
+target by 0.25 levels. Values outside 20-40% are extrapolated, including targets
+below 87. This is not an exact quest XP prediction or a guarantee with missing rewards.
+
+| Mentorship | No event / no War Mode | Event only | War Mode only | Event + War Mode |
+| --- | --- | --- | --- | --- |
+| 0% | 89 | 88 | 88.25 | 87.25 |
+| 5% | 88.75 | 87.75 | 88 | 87 |
+| 10% | 88.5 | 87.5 | 87.75 | 86.75 |
+| 15% | 88.25 | 87.25 | 87.5 | 86.5 |
+| 20% | 88 | 87 | 87.25 | 86.25 |
+| 25% | 87.75 | 86.75 | 87 | 86 |
+
+The [community report](https://www.reddit.com/r/wow/comments/1u8haw4/delvers_call_quests_turnins_now_take_you_from/)
+assumes all ten rewards and 25% mentorship + War Mode. It does not specify the
+War Mode percentage; 15% is the configured value requested for this profile.
+
+The event contributes 20% only while aura 1287282 OR 1214848 is present. Both
+variants together still contribute only 20%. No calendar dates or permanent event
+bonus are assumed. Mentorship requires aura 430191; the highest completed Midnight
+achievement from 42328 through 42332 supplies 5%, 10%, 15%, 20%, or 25% respectively.
+War Mode contributes 15% only while active, not merely requested. Rested XP and
+other bonuses are not included in this policy.
+
+Timeways is also included when its aura is present. Knowledge variants 1269517
+and 423860 grant 5/10/15% at 1/2/3 applications, transforming at four to 30%.
+Mastery variants 1269518, 1229050, 1258528, 471544 and 423861 grant 30%. Only the highest Timeways
+bonus counts, even if multiple variants or Knowledge and Mastery coexist.
+See [Blizzard's event description](https://worldofwarcraft.blizzard.com/en-us/news/24264422)
+and [Mastery 1269518](https://www.wowhead.com/spell=1269518/mastery-of-timeways).
+The table above excludes Timeways and consumables: subtract 0.25/0.5/0.75/1.5 levels for its
+5/10/15/30% bonus. The configured total now reaches 90%, targeting 84.5 by linear
+extrapolation; these early thresholds need in-game validation with all ten rewards.
+
+## XP Consumables and Optional Reminders
+
+Add `items = { itemID, ... }` to a source in `APR.LevelBonusSources`, alongside
+its aura IDs, bonus percentage and any level limits. Add that source's name to
+the desired profile's `bonuses`. Inventory alone never contributes XP: the aura
+must be active. Multiple item variants of one source never add extra bonus.
+
+Set `XPConsumables = "MidnightDelves"` on a route (enabled on the Midnight alt
+route), or on an individual step with any profile name. A step can override the
+route with another profile or disable reminders using `XPConsumables = false`.
+This renders an optional localized use-item line and the existing secure item
+button alongside the main instructions; it does not insert, complete or block steps.
+
+Reminders require an item in the character's bags, usable according to
+`C_Item.IsUsableItem`, with no equivalent source aura active, within the source's
+level range and below the character's expansion level cap. Banks are excluded.
+Only the first usable owned variant per source is shown. Bag and aura updates
+remove/re-enable reminders as needed, including buff expiry. Unchanged reminders
+do not rebuild the guide; reminder-only changes do not rebuild the route list.
+Buttons use APR's existing combat-lockdown handling and require a player click.
+
+Verified catalog:
+
+| Source | Items | Auras | Bonus / restriction |
+| --- | --- | --- | --- |
+| MysteriousWisdom | 239142 | 1221184 | 10% |
+| Darkmoon | 93730, 171364 | 136583, 46668 | 10%; WHEE! and hat variants do not stack |
+| TenLands | 166750, 166751 | 289982 | 10%; below level 50 only |
+
+MidnightDelves includes MysteriousWisdom and Darkmoon. TenLands is available for
+lower-level profiles. Two additional 10% sources extend Midnight's linear table
+to 110% total / target 83.5; this is extrapolated and not a verified completion level.
+These sources use the same bonus model as the rest of the profile.
+
+Sources: [Bottle of Mysterious Wisdom](https://www.wowhead.com/item=239142/bottle-of-mysterious-wisdom),
+[Darkmoon hat and WHEE!](https://worldofwarcraft.blizzard.com/en-us/news/21508135/building-reputation-with-allied-races),
+[Ten Lands level limit](https://worldofwarcraft.blizzard.com/en-us/news/24242432).
+Legacy items 86574, 120182 and 128312 have no XP use effect in current retail
+tooltips and are excluded. This is an explicit verified catalog, not automatic
+tooltip-based discovery of every item. Add future verified consumables here.
+
+The target is cached in memory and refreshed on player aura changes, achievements,
+War Mode status, zone transitions, and entering the world. Unchanged targets do not rebuild the guide. The displayed
+Grind label includes the fractional XP percentage. Standard APR progression still
+applies: changing buffs does not rewind skipped steps or remove activated parallel
+groups. Quest readiness, turn-in zone and campaign prerequisites remain required.

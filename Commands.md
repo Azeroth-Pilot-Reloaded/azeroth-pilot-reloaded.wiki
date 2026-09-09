@@ -1,41 +1,44 @@
 # Azeroth Pilot Reloaded — Slash Commands Reference
 
----
+All commands start with `/apr`. Typing `/apr` without an argument opens the main settings window.
 
-## 🧭 Overview
-
-Azeroth Pilot Reloaded (APR) includes several **slash commands** to control the addon directly from the in-game chat.  
-All commands start with `/apr` and can be used to access settings, manage routes, reset progress, or debug various features.
-
-Typing `/apr` alone will open the **main settings menu** of the addon.
-
----
-
-## ⚙️ Command List
+## General commands
 
 | Command | Alias | Description |
 | --- | --- | --- |
-| `/apr` | — | Opens the main settings window of Azeroth Pilot Reloaded. |
-| `/apr about` | — | Opens the **About & Help** panel with information about the addon, authors, and credits. |
-| `/apr coord` | — | Toggles the **World Coordinates** window, displaying your current position (x, y). |
-| `/apr discord` | — | Prints the **Discord server URL** in the chat for quick access. |
-| `/apr forcereset` | `/apr fr` | Forces a total reset of the APR cache — useful if the addon was installed mid-playthrough or if sync issues occur. |
-| `/apr github` | — | Prints the **GitHub repository URL** for Azeroth Pilot Reloaded. |
-| `/apr help` | `/apr h` | Displays the list of all available commands. |
-| `/apr qol` | — | Toggles the **Quest Order List (QoL)** window. Useful for reviewing or reordering current quests. |
-| `/apr reset` | `/apr r` | Resets the steps of the **current zone**. Useful if you accidentally skipped parts of the route or deviated from the guide. |
-| `/apr resetcustom` | — | Resets **custom routes** imported via *Azeroth Pilot Reloaded – Route Recorder (AprRC)*. |
-| `/apr rollback` | `/apr rb` | Moves **one step backward** in the current route (the opposite of skip). Handy if you skipped one step too many. |
-| `/apr route` | — | Opens the **route options window**, where you can view or change your active guide. |
-| `/apr skip` | `/apr s`, `/apr skippiedoodaa` | Skips the **current step** and moves to the next one. |
-| `/apr status` | — | Displays the **current status** of the addon, including route progress, loaded profile, and zone. |
+| `/apr` | — | Opens the main settings window. |
+| `/apr about` | — | Opens the About & Help panel. |
+| `/apr coord` | — | Toggles the compact coordinate window. |
+| `/apr discord` | — | Shows the APR Discord link. |
+| `/apr forcereset` | `/apr fr` | Clears the current character's APR route progress, completed-zone state, and custom path, then reloads the UI. |
+| `/apr github` | — | Shows the APR GitHub link. |
+| `/apr help` | `/apr h` | Prints the in-game command list. |
+| `/apr qol` | — | Toggles the Quest Order List. |
+| `/apr reset` | `/apr r` | Resets the active route to its first step. |
+| `/apr resetcustom` | — | Clears stored custom-route data, then reloads the UI. |
+| `/apr rollback` | `/apr rb` | Moves the active route back one step. |
+| `/apr route` | — | Opens the route settings panel. |
+| `/apr skip` | `/apr s`, `/apr skippiedoodaa` | Skips the current step. |
+| `/apr status` | — | Opens the current APR status report. |
+| `/apr worldcoords` | `/apr wc` | Opens the world-coordinate converter. |
+| `/apr zoneinfo` | `/apr zi` | Prints the detected map, parent map, continent, hierarchy, special-content state, and cache state. |
+| `/apr zonecache` | — | Clears the zone and map-information caches. |
 
----
+## Performance diagnostics
 
-<details>
-<summary>🫢 Secret Commands</summary>
-- `/apr scribe` or `/apr writer)` 
+Performance capture is opt-in and remains disabled after a reload.
+
+| Command | Description |
+| --- | --- |
+| `/apr perf on` | Starts a fresh bounded capture and replaces the previous `APRData.PerformanceLog`. |
+| `/apr perf` | Prints aggregate call counts, total time, and maximum time for the current capture. |
+| `/apr perf off` | Stops collecting new samples. Use `/reload` or log out normally to flush SavedVariables to disk. |
+
+The saved `APRData.PerformanceLog` contains aggregate timings plus a ring of at most 100 operations that took at least 10 ms. Each slow entry records its operation name, elapsed time, active route, and route step. Nested timings overlap and must not be added together as independent frame time.
+
+`/apr step` is an internal diagnostic command that prints the current step table.
+
+## Easter eggs
+
+- `/apr scribe` or `/apr writer`
 - `/apr 42`
-
-These hidden commands are *easter eggs* included for fun — try them out in-game! 🧙‍♂️  
-</details>
