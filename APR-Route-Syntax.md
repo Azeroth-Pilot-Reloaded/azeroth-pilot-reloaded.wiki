@@ -208,7 +208,7 @@ preferred. Renown levels and friendship ranks use their numeric value directly.
 | `WaypointDB` | Alternative waypoint quests that allow skipping if already completed. Requires `Waypoint`. | `WaypointDB = { 44543, 44544 }` |
 | `NonSkippableWaypoint` | Prevents the step from being skipped manually. | `NonSkippableWaypoint = true` |
 | `SingleWaypointDisplayDistance` | Changes the arrow distance display so it only shows the distance to the next waypoint / coord instead of summing the whole remaining chain. | `SingleWaypointDisplayDistance = true` |
-| `TakePortal` | Step requiring the player to use a portal. The step validates once the target zone is reached or the linked quest is already completed. | `TakePortal = { questID = 81888, ZoneId = 85 }` |
+| `TakePortal` | Step requiring the player to use a portal. The step validates once the target zone is reached or the linked quest is already completed. | `TakePortal = { questID = 81888, mapID= 85 }` |
 | `NodeID` | Flight path node ID used on `UseFlightPath` steps. | `NodeID = 1719` |
 | `Name` | Optional custom name to override the taxi node name. | `Name = "Krasus' Landing"` |
 | `Boat` | Indicates the player should take a boat instead of flying. Requires `UseFlightPath`. | `Boat = true` |
@@ -422,7 +422,7 @@ APR.RouteQuestStepList["2393-Midnight-Speedrun"] = {
     _index = 102,
 },
 {
-    TakePortal = { questID = 81888, ZoneId = 85 },
+    TakePortal = { questID = 81888, mapID= 85 },
     Coord = { x = -8908.1, y = 555.2 },
     Zone = 84,
     _index = 103,
