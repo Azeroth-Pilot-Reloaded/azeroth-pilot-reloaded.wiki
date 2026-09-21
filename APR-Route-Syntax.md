@@ -31,19 +31,28 @@
 | `conditions`    | Route visibility / availability rules. Uses the same condition keys documented in [Filters and Conditions](#filters-and-conditions).                                                                                                                                                                                                                                        | `conditions = { Level = 80, Faction = "Alliance" }`                    |
 | `requiredRoute` | Route key or list of route keys that must be completed first. When the route is added to the custom path, unfinished required routes whose hard conditions apply are auto-added before it. A requirement hidden by faction, class, event, achievement or quest conditions is treated as not applicable; temporary level, specialization and zone conditions never waive it. | `requiredRoute = { "2432-Midnight-Intro" }`                            |
 | `nextRoute`     | Suggested follow-up route keys after completion.                                                                                                                                                                                                                                                                                                                            | `nextRoute = { "2395-The-War-of-Light-and-Shadow" }`                   |
-| `parallelSteps` | List of conditional step groups injected into the active route when their conditions become true. Each group contains `conditions` and `steps`.                                                                                                                                                                                                                             | `parallelSteps = { { conditions = { BeLvl = 88 }, steps = { ... } } }` |
+| `parallelSteps` | Conditional step groups containing `conditions` and `steps`. Activation inserts the group into the active route. Use `Fillers` for optional quest progress alongside the current objective. | `parallelSteps = { { conditions = { BeLvl = 88 }, steps = { ... } } }` |
 | `XPConsumables` | Named level profile whose missing consumable buffs should be suggested alongside the current step. Also supported on individual steps; `false` disables the inherited reminder.                                                                                                                                                                                             | `XPConsumables = "MidnightDelves"`                                     |
 | `steps`         | Main ordered list of route steps.                                                                                                                                                                                                                                                                                                                                           | `steps = { { PickUp = { 86733 } }, ... }`                              |
 
 Notes:
 
+- A Lua file may register multiple routes with separate `APR.RouteQuestStepList["route-key"] = { ... }` assignments. Each route keeps its own `steps`, conditions, metadata and completion step. The manifest loads the file once; `nextRoute` and prefabs refer to route keys, not file names.
+- Forever files group guides by the first zone named in their titles, with starting-area aliases such as Northshire/Elwynn Forest. Guides without a named zone use their starting map. This file organization does not change route `mapID` or merge the routes' progression.
 - `parallelSteps` groups are inserted at the player's current progression point when activated.
-- If the player is currently inside a block of `InstanceQuest` steps, parallel groups are inserted after that block.
+- If the player is currently inside a block of `InstanceQuest` steps, groups using insertion are inserted after that block.
 - `parallelSteps[].conditions` use the same keys as normal route / step conditions.
 - Use `MinLevel` for rewards that remain available above a threshold; `BeLvl = 88` only matches level 88.
-- Use `IsQuestReadyForTurnIn` to avoid activating a hand-in for an absent or unfinished quest. Account completion does not make a character's quest ready.
+- For a strictly ready, unturned-in quest, combine `IsQuestOnQuest`, `IsQuestReadyForTurnIn` and `IsQuestUncompleted`. The existing readiness helper also returns true for a quest already completed by this character.
 - APR defers automatic hand-ins listed in pending parallel groups until their group conditions are met. Manual turn-ins and the modifier-key override remain available. Once inserted, a group keeps its position even if its activation conditions later change.
 - Add `Zones` to a group's conditions when it should wait for the player's next visit to the reward zone. Use a separate group for each independently available reward; grouping unrelated `Done` quests can otherwise block on an absent quest.
+
+For opportunistic quest objectives, add `Fillers` to the relevant main steps or
+let the player collect items while completing other quests. Add a `Qpart` before
+`Done` to finish any objectives still missing. Source labels and dependencies are
+resolved by the converter; routes do not need source identifiers or task windows.
+Keep character restrictions on the route when it already guarantees eligibility;
+do not repeat them on child steps or prefabs.
 
 ---
 
@@ -76,12 +85,12 @@ Notes:
 | `UseHS`           | Step to use the Hearthstone.                                                                                                                                                                                                                                                 | `UseHS = 31732`                                                                                             |
 | `UseDalaHS`       | Dalaran Hearthstone variant.                                                                                                                                                                                                                                                 | `UseDalaHS = 44184`                                                                                         |
 | `UseGarrisonHS`   | Garrison Hearthstone variant.                                                                                                                                                                                                                                                | `UseGarrisonHS = 110560`                                                                                    |
-| `UseItem`         | Step requiring the use of a specific quest item.                                                                                                                                                                                                                             | `UseItem = { questID = 42008, itemID = 173430, itemSpellID = 254294 }`                                      |
-| `UseSpell`        | Requires casting a specific spell tied to a quest.                                                                                                                                                                                                                           | `UseSpell = { questID = 42476, spellID = 193759 }`                                                          |
+| `UseItem` | Standalone item-use action. `questID` is required; APR resolves the use spell from the item unless `itemSpellID` is supplied. Use `Button` when the item supports another objective. | `UseItem = { questID = 42008, itemID = 173430, itemSpellID = 254294 }` |
+| `UseSpell` | Standalone spell-cast action. `questID` is required. Use `SpellButton` when the spell supports another objective. | `UseSpell = { questID = 42476, spellID = 193759 }` |
 | `UseFlightPath`   | Step for using a flight master. Validates once the flight is complete.                                                                                                                                                                                                       | `UseFlightPath = 39580`                                                                                     |
 | `GetFP`           | Learn a flight path node.                                                                                                                                                                                                                                                    | `GetFP = 2395`                                                                                              |
 | `LearnProfession` | Checks if a specific profession spell is learned.                                                                                                                                                                                                                            | `LearnProfession = 2259`                                                                                    |
-| `LootItems`       | Collection objective: displays progress and waits until every entry reaches its `quantity` (default 1). Counts bags/bank and virtual quest loot; supports remembered completion. Optional `questID` also completes the entry when that quest is completed. Unlike `ItemCount`, this is an action, not an eligibility filter. | `LootItems = { { questID = 86644, itemID = 244143, quantity = 1 } }` |
+| `LootItems` | Wait until each item reaches `quantity` (default 1), counting items in bags and the saved character bank. Optional `questID` also accepts a quest already turned in. No virtual loot or remembered completion count. | `LootItems = { { questID = 86644, itemID = 244143, quantity = 1 } }` |
 | `WarMode`         | Instructs the player to enable War Mode manually in Blizzard's UI. The quest ID is a label, not a completion condition. Completes when `C_PvP.IsWarModeDesired()` is true. APR never calls the protected activation functions. XP bonuses still require `IsWarModeActive()`. | `WarMode = 60361`                                                                                           |
 | `Grind`           | Requires reaching a specific player level before proceeding.                                                                                                                                                                                                                 | `Grind = 60`                                                                                                |
 | `Reputation`      | Requires reaching a standard standing, renown level, or friendship rank with a faction before proceeding.                                                                                                                                                                    | `Reputation = { factionID = 2590, type = APR.REPUTATION_TYPE.Renown, level = 10 }`                          |
@@ -91,11 +100,39 @@ Notes:
 | `MountVehicle`    | Automatically validates when a mount / boarding event is detected.                                                                                                                                                                                                           | `MountVehicle = true`                                                                                       |
 | `NpcDismount`     | Automatically dismounts to talk to the targeted NPC.                                                                                                                                                                                                                         | `NpcDismount = 43733`                                                                                       |
 | `ResetRoute`      | Shows a confirmation popup that resets the active route back to step 1.                                                                                                                                                                                                      | `ResetRoute = true`                                                                                         |
-| `Emote`           | Requires performing an emote on a target or at a step.                                                                                                                                                                                                                       | `Emote = "salute"`                                                                                          |
+| `Emote`           | Requires performing an emote on a target or at a step.                                                                                                                                                                                                                       | `Emote = { emote = "salute", npcID = 12345 }`                                                                                          |
 | `ChromiePick`     | Selects a specific Chromie Time timeline by option ID.                                                                                                                                                                                                                       | `ChromiePick = 8`                                                                                           |
-| `BuyMerchant`     | Prompts the player to buy one or more items from a merchant. Can be used as a main or secondary action.                                                                                                                                                                      | `BuyMerchant = { { itemID = 193890, quantity = 1, questID = 66680 } }`                                      |
-| `Note`            | Informational step. Accepts a single string or an array of strings. Intended as a standalone note-only step; seen notes are remembered and can auto-skip on later resets / revisits.                                                                                         | `Note = { "Open the map", "Follow the bridge north" }`                                                      |
+| `BuyMerchant` | Buy the specified quantity from a merchant as a main or secondary action. Optional `MerchantNPC` limits the merchant. | `BuyMerchant = { { itemID = 4371, quantity = 1 } }` |
+| `Note` | Informational step accepting a string or array of strings. Seen notes are remembered and can auto-skip on later resets / revisits. | `Note = { "Open the map", "Follow the bridge north" }` |
 | `RouteCompleted`  | Marks the route as finished and triggers route completion flow. Must stay as the last step.                                                                                                                                                                                  | `RouteCompleted = true`                                                                                     |
+| `DeathSkip` | Wait for death, confirm resurrection at a spirit healer, then finish on resurrection. Does not kill the character or accept an ordinary player resurrection as completion. | `DeathSkip = true, Hardcore = false` |
+| `SellItems` | Sell listed items, or grey junk, while the merchant window is open. Optional NPC check. | `SellItems = { items = { 7073, 7074 }, npcID = 54 }` or `{ junk = true }` |
+| `LearnSkill` | Learn the specified spell(s) from a trainer; optionally buy every available service from the specified trainer. Distinct from the profession-only reminder `LearnProfession`. | `LearnSkill = { spellID = 6673 }` or `{ spellIDs = { 6673, 100 }, npcID = 911 }` or `{ allAvailable = true, npcID = 911 }` |
+| `BankDeposit` | Move all stacks of the listed items from bags into the open character bank. | `BankDeposit = { items = { 4371, 5465 } }` |
+| `BankWithdraw` | Move all stacks of the listed items from the open character bank into bags. | `BankWithdraw = { items = { 4371 } }` |
+| `DestroyItems` | Delete all bag stacks of the explicitly listed items and wait until absent. | `DestroyItems = { items = { 12345 } }` |
+| `TameBeast` | Offer the tame spell and target button; validate a successful cast started on the specified NPC. | `TameBeast = { npcID = 2163, spellID = 1515 }` |
+
+An action waits for completion; a condition controls whether it applies. Use one main action per step.
+
+The action tables for selling, training, bank transfers, destruction and taming accept optional `text`. Bank transfers use the Classic character
+bank and its bank bags, not guild, reagent or warband banks. Selling, transferring
+and destruction process one full stack at a time, pause in combat, and never touch
+a foreign cursor item or locked slot. These actions do not accept a quantity limit.
+Bank/merchant actions require their window to be open. Training waits if the
+requested service cannot yet be learned or afforded.
+
+`LootItems` and the `Collection` condition share the same inventory count.
+Character bank contents are saved when the bank is accessible and refreshed after
+changes, then used after closing the bank or reloading. Transfers between bags
+and bank do not increase the combined count. There is no source-specific counting
+mode or adjustment based on skill ranks or quest objectives.
+
+```lua
+LootItems = { { itemID = 5465, quantity = 50 } }
+```
+
+Text-only source collections remain advice rather than mandatory inventory gates.
 
 ### Achievement Examples
 
@@ -220,6 +257,8 @@ preferred. Renown levels and friendship ranks use their numeric value directly.
 | `ETA`                           | Estimated AFK timer duration in seconds.                                                                                                                                                                                                                                                                                                                                                          | `ETA = 75`                                                                                 |
 | `GossipETA`                     | Starts an AFK timer after gossip confirmation.                                                                                                                                                                                                                                                                                                                                                    | `GossipETA = 45`                                                                           |
 | `SpecialETAHide`                | Hides the AFK timer even if `ETA` is set.                                                                                                                                                                                                                                                                                                                                                         | `SpecialETAHide = true`                                                                    |
+| `SpellETA` | Start the AFK timer after the successful cast of `spellID`, or the use spell of `itemID`. | `SpellETA = { spellID = 123, seconds = 30 }` |
+| `EmoteETA` | Start the AFK timer after the step emote is performed. | `EmoteETA = 30` |
 
 ---
 
@@ -229,7 +268,7 @@ preferred. Renown levels and friendship ranks use their numeric value directly.
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | `Buffs`           | List of buff spell IDs to recommend.                                                                                                                                         | `Buffs = { { spellId = 311103, tooltipMessage = "FRESHLEAF_BUFF" } }` |
 | `Button`          | Associates items to use with objectives (`"QuestID-Objective"` -> `itemID`). Can also be used with non-objective steps by using only the quest ID as the key.                | `Button = { ["30778-1"] = 81356 }`                                    |
-| `SpellButton`     | Same idea as `Button`, but for spells (`"QuestID-Objective"` -> `spellID`).                                                                                                  | `SpellButton = { ["49939-1"] = 294197 }`                              |
+| `SpellButton` | Spell buttons keyed only by quest ID or `questID-ObjectiveIndex`. Prefer a numeric spell ID; a spell name understood by the client is also accepted. Names in another language require a verified ID. | `SpellButton = { ["49939-1"] = 294197 }` |
 | `SpellTrigger`    | Automatically completes the step when the given spell is cast.                                                                                                               | `SpellTrigger = 306719`                                               |
 | `ExtraActionB`    | Prompts use of the special extra action button.                                                                                                                              | `ExtraActionB = true`                                                 |
 | `TrigText*`       | Text fragments used as completion triggers (`TrigText`, `TrigText2`, etc.).                                                                                                  | `TrigText = "Restore the console"`                                    |
@@ -240,8 +279,11 @@ preferred. Renown levels and friendship ranks use their numeric value directly.
 | `UseGlider`       | Displays available gliders for controlled jumps.                                                                                                                             | `UseGlider = true`                                                    |
 | `DenyNPC`         | NPC ID whose gossip should be closed automatically.                                                                                                                          | `DenyNPC = 209914`                                                    |
 | `RaidIcon`        | NPC ID to mark with a raid icon.                                                                                                                                             | `RaidIcon = 241743`                                                   |
-| `GossipOptionIDs` | Automates gossip selection by specific option IDs. Use `main` for the first interaction and `secondary` for follow-up actions if needed.                                     | `GossipOptionIDs = { 51901, 51902 }`                                  |
+| `GossipOptionIDs` | Automate dialogue selection using actual option IDs, never option positions. Never emit `Gossip`. | `GossipOptionIDs = { 51901, 51902 }` |
 | `Dontskipvid`     | Prevents automatic skipping of cutscenes or videos.                                                                                                                          | `Dontskipvid = true`                                                  |
+| `MerchantNPC` | Limit the step purchase to this merchant NPC. | `MerchantNPC = 54` |
+| `NoAutoAccept` | Keep the quest pickup visible but require manual acceptance. | `NoAutoAccept = true` |
+| `NoAutoTurnIn` | Keep the quest hand-in visible but require manual interaction. | `NoAutoTurnIn = true` |
 
 ---
 
@@ -290,7 +332,7 @@ route-level `AnyOf`.
 | `DontHaveAura`                      | Requires the aura to be absent.                                                                                                                                         | `DontHaveAura = 32182`                                                                             |
 | `HasSpell`                          | Requires the player to know a specific spell.                                                                                                                           | `HasSpell = 34090`                                                                                 |
 | `DontHaveSpell`                     | Requires a spell to be unknown. With a list, **none** of the listed spells may be known. Uses the same spellbook wrapper as `HasSpell`.                                 | `DontHaveSpell = { 264211, 264434 }`                                                               |
-| `IsQuestReadyForTurnIn`             | Requires a quest to be in this character's log, with its objectives complete, and not already turned in.                                                                | `IsQuestReadyForTurnIn = 93384`                                                                    |
+| `IsQuestReadyForTurnIn`             | True for a quest in this character's log with completed objectives, or a quest already turned in by this character.                                                                | `IsQuestReadyForTurnIn = 93384`                                                                    |
 | `IsQuestOnQuest`                    | Requires the quest in this character's current log; account completion is not sufficient.                                                                               | `IsQuestOnQuest = 86737`                                                                           |
 | `IsQuestNotOnQuest`                 | Requires the quest to be absent from this character's current log. Combine with `IsQuestUncompleted` to exclude completed quests too.                                   | `IsQuestNotOnQuest = 86737`                                                                        |
 | `AnyOf`                             | Requires at least one alternative condition table to match, in addition to all other conditions on the step/group. An empty list never matches.                         | `AnyOf = { { IsQuestOnQuest = 86733 }, { IsQuestCompleted = 86852, IsQuestUncompleted = 86733 } }` |
@@ -309,6 +351,13 @@ route-level `AnyOf`.
 | `QuestLineSkip`                     | Prevents the optional group popup if a questline is intentionally skipped.                                                                                              | `QuestLineSkip = 51226`                                                                            |
 | `PickedLoa`                         | Specifies the chosen Loa in Zandalar (`1` = Bwonsamdi, `2` = Rezan).                                                                                                    | `PickedLoa = 1`                                                                                    |
 | `IsCampaignQuest`                   | Marks the step as part of a campaign.                                                                                                                                   | `IsCampaignQuest = true`                                                                           |
+| `AllOf` | Require every enclosed condition table to match. Useful for repeated predicates such as several quest-presence checks. | `AllOf = { { IsQuestNotOnQuest = 10 }, { IsQuestNotOnQuest = 20 } }` |
+| `Not` | Invert the complete enclosed condition table. | `Not = { HasSpell = 6673 }` |
+| `Skill` | Compare the skill rank; `maximum = true` compares its cap. Accepts a skill key, numeric skill ID or localized `name`; `operator` defaults to `>=`. | `Skill = { skill = "cooking", rank = 50, operator = ">=" }` |
+| `EquippedItem` | Require the exact item in a slot. Omit `itemID` to accept any equipped item; `invert = true` negates the test. | `EquippedItem = { slot = 16, itemID = 2493 }` |
+| `Collection` | Require at least `quantity` items (default 1) in bags plus the saved character bank, using the same count as `LootItems`. | `Collection = { itemID = 5465, quantity = 50 }` |
+
+Combine distinct predicates with `AllOf`; invert a complete predicate with `Not`.
 
 `ReputationLevel` and `SkipForReputation` are step filters and can also be used inside
 `parallelSteps[].conditions`. They are not evaluated as route-selection conditions.
@@ -671,8 +720,3 @@ prefab = {
     [APR.PREFAB_TYPES.Speedrun] = { index = 10, conditions = { Race = { "Orc", "Troll" } } },
 },
 ```
-
-Forever Speedrun delegates to the Forever Leveling builder, so both produce the
-same ordered route list. Generated prefab conditions follow the standard 1x
-source continuations for each character. AoE, advanced and 2x variants remain
-available for manual selection, and missing continuations are not invented.
