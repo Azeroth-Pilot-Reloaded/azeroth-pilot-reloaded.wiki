@@ -78,8 +78,9 @@ An action waits for completion; a failed step condition skips the step. Use one 
 | `Grind` | Wait until the level/XP threshold is reached; supports numbers, absolute XP and named profiles. | `Grind = 60` |
 | `Group` | Marks an optional group quest and shows a popup (`questID`, `Number`). | `Group = { questID = 51384, Number = 3 }` |
 | `GroupTask` | Associates the step with `WantedQuestList` to store the player's decision for a group quest. | `GroupTask = 51384` |
-| `LearnProfession` | Checks if a specific profession spell is learned. | `LearnProfession = 2259` |
-| `LearnSkill` | Train spells at a trainer. Waits if unavailable or unaffordable; add the required `MinLevel` and class filters. | `LearnSkill = { spellID = 6673 }, MinLevel = 1` |
+| `LearnProfession` | Wait for the requested profession spell to be learned. Without `Coord` or `Coords`, resolve a matching reachable trainer through the service catalogue; arrival does not complete learning. | `LearnProfession = 2259`                                                                                    |
+| `SkillGoal` | Wait until the actual learned skill rank reaches the target. Display localized current/target progress; crafting stays manual. See [Skill rank goals](#skill-rank-goals). | `SkillGoal = { skillID = 8888, rank = 25 }` |
+| `LearnSkill`      | Train the selected spells at a trainer. Without `Coord` or `Coords`, resolve a matching reachable training service. Wait if unavailable or unaffordable; apply the required `MinLevel` and class filters. | `LearnSkill = { spellID = 6673 }, MinLevel = 1`                                                             |
 | `LeaveInstance` | Prompts to leave the instance once objectives are done. | `LeaveInstance = { questID = 12345, mapID = 2505 }` |
 | `LeaveQuest` | Abandons a single quest from the quest log. | `LeaveQuest = 38254` |
 | `LeaveQuests` | Abandons multiple quests from the quest log. | `LeaveQuests = { 38254, 38257 }` |
@@ -123,6 +124,101 @@ An action waits for completion; a failed step condition skips the step. Use one 
 | `LootItems`, `Collection` | Character-bank counts are saved while the bank is accessible and reused after closing/reloading. Moving items between bags and bank does not increase the combined count. |
 | `Achievement` legacy criterion | `Achievement = { achievementID = 61576, criteriaIndex = 1 }` tracks by position; prefer a stable `criteriaID`. |
 | `LootMoney` | Use it as the main objective. `Money` checks spendable cash; it is not a replacement for this collection objective. |
+
+### Skill rank goals
+
+`SkillGoal = { skillID = 8888, rank = 25 }` is a primary step action on Retail
+and Forever. Both fields are required positive integers: `skillID` identifies
+the skill line, and `rank` is the target learned rank. No other fields are accepted.
+Use one primary action per step; keep training, collecting reagents and reaching
+a skill rank in separate steps.
+
+The current step, arrow action text and quest-order list show the native localized
+skill name and `current/target` progress. If the name is unavailable, the client’s
+localized unknown label and numeric skill ID identify the objective. The step
+completes only when the observed rank is greater than or equal to `rank`. Missing,
+unlearned or partially populated skill data yields zero; headers never count as
+skills. A skill cap, temporary bonus, reagent count, recipe cast or projected number
+of crafts does not establish that the target rank has been learned. Crafting stays
+manual. Native skill changes refresh the objective through the existing event
+dispatcher, without periodic polling.
+
+Ordinary step conditions still control visibility and skipping. `SkillGoal` waits;
+`Skill` filters another action. Do not add a `Skill` filter requiring the same target
+rank to a pending goal: that filter would skip it before the target is reached.
+A goal can appear in a parallel group; the group's existing activation rules remain
+unchanged. Put any guard that must remain live on the goal step itself. The preview
+reads progress without advancing the route; group snapshots carry the rendered
+progress through the existing text protocol.
+
+Synthetic example (`8888` is an invented skill ID; replace it with the intended
+client skill-line ID):
+
+```lua
+{
+    SkillGoal = { skillID = 8888, rank = 25 },
+    MinLevel = 10,
+},
+```
+
+At an eligible level, learned rank 24 keeps this step pending; rank 25 or 26
+completes it. With missing skill data it remains pending at `0/25`. Below level 10,
+the level filter skips the step rather than waiting for either level or skill.
+
+### Trainer destinations without coordinates
+
+`LearnProfession` and `LearnSkill` do not require `Coord`, `Coords` or `Zone`.
+When both coordinate fields are absent, APR searches the service catalogue for
+eligible reachable trainers and chooses by estimated travel time. Navigation stays
+inside the active guide: reaching the trainer does not advance the authored step
+or replace the guide with a service detour. Explicit `Coord` or `Coords` takes
+precedence and keeps the authored destination.
+
+Known initial profession-learning spells select that profession's trainer category;
+known weapon-learning spells in `LearnSkill` select the corresponding weapon
+trainer. Ordinary `LearnSkill` class training uses the character's class. Optional
+`LearnSkill.npcID` restricts the destination and the trainer interaction to that NPC.
+For `spellIDs`, all requested spells participate in capability matching; an explicit
+trainer capability list missing any requested spell is rejected. A higher-rank or
+recipe spell supplied through `LearnProfession` requires exact catalogue evidence
+that the trainer teaches it. Missing evidence keeps destination resolution pending
+instead of assuming that any trainer for a profession teaches every rank or recipe.
+Unknown character/location data or the absence of a reachable matching trainer
+keeps the learning instruction pending; it does not mark the spell as learned.
+
+`LearnProfession` completes from native learned-spell evidence and does not buy
+training itself. `LearnSkill` retains its existing trainer interaction: the player
+opens the trainer; APR can buy selected available, affordable services when its
+action guards allow it. Combat, conditions, trainer restrictions and modifier
+overrides still apply. This routing behavior does not craft anything and does not
+complete a subsequent `SkillGoal` merely because training or travel occurred.
+
+```lua
+{ LearnProfession = 2259 }, -- Initial Alchemy learning; no fixed trainer coordinate.
+{ LearnSkill = { spellID = 6673 }, Class = "WARRIOR" }, -- Class training.
+```
+
+For all-services training, use `LearnSkill = { allAvailable = true, npcID = 911 }`;
+the trainer ID is required. Keep the appropriate class and level filters on the
+step. Missing service-catalogue data is not a reason to remove an explicit authored
+coordinate or broaden an NPC restriction.
+
+### Forever dungeon checkpoints
+
+`KillNPC` supports registered bosses in `RFC` (Ragefire Chasm), `ROL` (Ruins of Lordaeron), `WC` (Wailing Caverns), `HOT` (Hall of Thanes) and `DM` (The Deadmines). Dungeon keys resolve to instance IDs, independently of UI map IDs.
+
+Set `Dungeon` on other steps inside the dungeon so boss deaths observed during quest objectives also count toward later checkpoints. Use `InstanceQuest = true, NoArrow = true` for interior steps without verified coordinates; APR navigation then avoids routing to the exterior map.
+
+```lua
+steps = {
+    { EnterInstance = { dungeonKey = "RFC" }, Dungeon = "RFC", InstanceQuest = true },
+    { KillNPC = { npcID = 11520, name = "Taragaman the Hungerer", dungeonKey = "RFC" },
+        Dungeon = "RFC", InstanceQuest = true, NoArrow = true },
+    { LeaveInstance = { dungeonKey = "RFC" }, Dungeon = "RFC", InstanceQuest = true, NoArrow = true },
+}
+```
+
+Only combat-log death events observed in the matching dungeon grant credit. Credit is saved per character and route across UI reloads; resetting the route clears it. Leaving and re-entering at an entry checkpoint starts a fresh run. If the death was not observed, manually skip the checkpoint. Route previews display these steps without creating a run.
 
 ## Navigation and Targeting
 
